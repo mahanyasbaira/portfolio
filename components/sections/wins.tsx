@@ -8,8 +8,8 @@ export function WinsSection() {
       <div className="container-prose">
         <SectionHeading
           eyebrow="Hackathon wins"
-          title="First-place finishes."
-          description="Two hackathons, two first-place podiums, both with working demos judged on stage."
+          title="Podium finishes."
+          description="Three hackathons, three podiums — first place twice, and second against national sponsors including NASA and USDA."
         />
         <div className="grid gap-10 lg:grid-cols-2">
           {wins.map((w) => (
@@ -17,14 +17,14 @@ export function WinsSection() {
               key={w.id}
               className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]"
             >
-              <div className="grid grid-cols-2 gap-px bg-[var(--border)]">
+              <div className={`grid gap-px bg-[var(--border)] ${w.images.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {w.images.map((img) => (
                   <div key={img.src} className="relative aspect-[4/3] bg-[var(--bg)]">
                     <Image
                       src={img.src}
                       alt={img.alt}
                       fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      sizes={w.images.length > 1 ? '(max-width: 1024px) 50vw, 25vw' : '(max-width: 1024px) 100vw, 50vw'}
                       className="object-cover"
                     />
                   </div>

@@ -63,6 +63,9 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Docker', icon: 'docker' },
       { name: 'Git', icon: 'git' },
       { name: 'GitHub Actions', icon: 'githubactions' },
+      { name: 'Ansible' },
+      { name: 'Linux', icon: 'linux' },
+      { name: 'Grafana', icon: 'grafana' },
     ],
   },
   {
@@ -75,6 +78,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Hugging Face' },
       { name: 'Gemini' },
       { name: 'OpenAI' },
+      { name: 'llama.cpp' },
     ],
   },
   {

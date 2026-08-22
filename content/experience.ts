@@ -17,23 +17,23 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     id: 'csu-engineering',
-    role: 'Systems Software Engineer',
+    role: 'Software Engineer Intern',
     org: 'CSU Walter Scott, Jr. College of Engineering',
     orgUrl: 'https://engr.colostate.edu',
-    type: 'Part-time',
+    type: 'Internship',
     location: 'Fort Collins, CO',
     mode: 'On-site',
     start: '2026-01',
     end: 'Present',
     summary:
-      'Infrastructure, automation, and security posture for the college IT environment.',
+      'Linux infrastructure, GPU compute, and internal AI tooling for a bioengineering data center.',
     bullets: [
-      'Administered 1,200+ Active Directory accounts and 50+ Group Policies to harden security posture.',
-      'Built Python audit scripts that raised account compliance by 30% across the college.',
-      'Deployed 600+ Windows endpoints via SCCM imaging + MDT, cutting provisioning time by 40%.',
-      'Automated 25+ recurring tasks with PowerShell and Python, freeing recurring sysadmin hours.',
+      'Managed 14+ Linux servers and H-200 GPU nodes in a bioengineering data center using Ansible and Git.',
+      'Built Grafana dashboards and Python/Perl modules for automated server testing and deployment pipelines.',
+      'Maintained 99%+ server uptime and reduced manual provisioning effort, supporting 50+ active lab users.',
+      'Evaluated local LLMs with llama.cpp and built custom internal AI agents and tooling; AWS Certified AI Practitioner.',
     ],
-    skills: ['Active Directory', 'Group Policy', 'Python', 'PowerShell', 'SCCM', 'MDT'],
+    skills: ['Linux', 'Ansible', 'Grafana', 'Python', 'Perl', 'Git', 'llama.cpp'],
     logoInitial: 'E',
   },
   {

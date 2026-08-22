@@ -24,6 +24,13 @@ const L = {
 
 export const certifications: Certification[] = [
   {
+    id: 'aws-ai-practitioner',
+    name: 'AWS Certified AI Practitioner',
+    issuer: 'Amazon Web Services',
+    image: '/images/certs/aws-ai-practitioner.jpg',
+    category: 'AI/ML',
+  },
+  {
     id: 'aws-solutions-architecture',
     name: 'AWS Solutions Architecture Job Simulation',
     issuer: 'Forage × AWS',

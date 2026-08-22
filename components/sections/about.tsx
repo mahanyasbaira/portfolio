@@ -26,7 +26,8 @@ export function AboutSection() {
               pipeline.
             </p>
             <p>
-              In the last year I’ve won two hackathons, been featured in{' '}
+              In the last year I’ve podiumed at three hackathons — including 2nd place against NASA,
+              USDA, AWS, Databricks, and Esri — been featured in{' '}
               <Link className="text-[var(--primary)] underline-offset-4 hover:underline" href={profile.links.article}>
                 The Rocky Mountain Collegian
               </Link>{' '}

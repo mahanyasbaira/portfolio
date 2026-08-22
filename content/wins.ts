@@ -12,6 +12,20 @@ export type Win = {
 
 export const wins: Win[] = [
   {
+    id: 'nasa-usda-hackathon',
+    title: 'Fruit Fly Invasion Risk Platform · NASA × USDA Hackathon',
+    place: '🥈 2nd Place',
+    event: 'NASA × USDA × AWS × Databricks × Esri Hackathon',
+    year: 2026,
+    location: 'Colorado State University',
+    description:
+      'Built an AI and geospatial platform combining remote sensing and country-specific threat intelligence to help USDA officers prioritize which shipping routes to inspect for invasive fruit fly threats — a problem costing U.S. agriculture $2B+ a year, with only a fraction of shipments realistically inspectable. Modeled against USDA infestation data, the approach showed potential to cut losses by up to 64%. Judged by leaders from NASA, USDA, AWS, Databricks, and Esri; earned a recommendation letter co-signed by NASA and USDA leadership. Built with teammate Vishnu Peesapati, hosted by DevNet.CSU.',
+    images: [
+      { src: '/images/nasa-usda-hackathon.jpg', alt: 'Recommendation letter, NASA and USDA badges, and hackathon swag from the NASA x USDA x AWS x Databricks x Esri hackathon.' },
+    ],
+    stack: ['Python', 'AI', 'Geospatial Analysis', 'AWS', 'Databricks'],
+  },
+  {
     id: 'hack4health',
     title: 'Hack4Health 2026 · Campus Safety Track',
     place: '🏆 1st Place',
