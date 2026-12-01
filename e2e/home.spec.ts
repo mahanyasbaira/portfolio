@@ -15,11 +15,9 @@ test.describe('home page', () => {
     expect(htmlClass).toMatch(/dark|light/);
   });
 
-  test('certification filter pills are interactive', async ({ page }) => {
+  test('hero shows resume and linkedin buttons', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#certifications').scrollIntoViewIfNeeded();
-    const cloudPill = page.getByRole('button', { name: 'Cloud' });
-    await expect(cloudPill).toBeVisible();
-    await cloudPill.click();
+    await expect(page.getByRole('link', { name: 'Resume (PDF)' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'LinkedIn' }).first()).toBeVisible();
   });
 });

@@ -1,58 +1,43 @@
 export type Win = {
   id: string;
-  title: string;
   place: string;
   event: string;
-  year: number;
-  location: string;
+  date: string;
   description: string;
-  images: { src: string; alt: string }[];
-  stack?: string[];
+  image: { src: string; alt: string };
+  link?: { href: string; label: string };
 };
 
+// Strongest first and last: two 1st places bracket the 2nd place.
 export const wins: Win[] = [
   {
-    id: 'nasa-usda-hackathon',
-    title: 'Fruit Fly Invasion Risk Platform · NASA × USDA Hackathon',
-    place: '🥈 2nd Place',
-    event: 'NASA × USDA × AWS × Databricks × Esri Hackathon',
-    year: 2026,
-    location: 'Colorado State University',
-    description:
-      'Built an AI and geospatial platform combining remote sensing and country-specific threat intelligence to help USDA officers prioritize which shipping routes to inspect for invasive fruit fly threats — a problem costing U.S. agriculture $2B+ a year, with only a fraction of shipments realistically inspectable. Modeled against USDA infestation data, the approach showed potential to cut losses by up to 64%. Judged by leaders from NASA, USDA, AWS, Databricks, and Esri; earned a recommendation letter co-signed by NASA and USDA leadership. Built with teammate Vishnu Peesapati, hosted by DevNet.CSU.',
-    images: [
-      { src: '/images/nasa-usda-hackathon.jpg', alt: 'Recommendation letter, NASA and USDA badges, and hackathon swag from the NASA x USDA x AWS x Databricks x Esri hackathon.' },
-    ],
-    stack: ['Python', 'AI', 'Geospatial Analysis', 'AWS', 'Databricks'],
+    id: 'hack4health',
+    place: '1st place',
+    event: 'Hack4Health 2026',
+    date: '2026',
+    description: 'Built HybridHerd, a machine learning app for livestock health.',
+    image: { src: '/images/hack4health-podium.jpg', alt: 'Mahanyas presenting HybridHerd at the Hack4Health podium.' },
   },
   {
-    id: 'hack4health',
-    title: 'Hack4Health 2026 · Campus Safety Track',
-    place: '🏆 1st Place',
-    event: 'Hack4Health 2026',
-    year: 2026,
-    location: 'Colorado State University',
+    id: 'csu-hackathon',
+    place: '2nd place',
+    event: 'CSU Spring 2026 Hackathon',
+    date: 'Apr 2026',
     description:
-      'Built a real-time phishing + scam detector for college students in 24 hours. Pitched on-stage to a judging panel; the work carried through to a Rocky Mountain Collegian feature on CSU-system cyber outreach.',
-    images: [
-      { src: '/images/hack4health-podium.jpg', alt: 'Mahanyas presenting at the Hack4Health podium with the Colorado flag.' },
-      { src: '/images/hack4health-team.jpg', alt: 'Team working together at Hack4Health.' },
-    ],
-    stack: ['Python', 'React', 'ML Classifier'],
+      'Agricultural risk track sponsored by NASA, USDA, AWS, Databricks and Esri. Vishnu Peesapati and I built a ranking pipeline over 1,200+ cargo routes from USDA APHIS data that hit 90% precision in the top 10.',
+    image: { src: '/images/nasa-usda-hackathon.jpg', alt: 'Recommendation letter and badges from the NASA and USDA hackathon.' },
+    link: {
+      href: 'https://source.colostate.edu/hackathon-connects-csu-students-with-industry-leaders-through-real-world-challenges/',
+      label: 'CSU SOURCE article',
+    },
   },
   {
     id: 'agriverse-vr',
-    title: 'AgriVerse VR · Engineering Innovation Challenge',
-    place: '🏆 1st Place',
-    event: 'CSU Engineering Innovation Challenge',
-    year: 2025,
-    location: 'Colorado State University',
-    description:
-      'Led the build of an immersive VR training experience for precision agriculture on Meta Quest. Judged first out of 40+ teams across the College of Engineering.',
-    images: [
-      { src: '/images/vr-check.png', alt: 'Team holding the oversized 1st-place check for AgriVerse VR.' },
-      { src: '/images/vr-demo.png', alt: 'Demoing AgriVerse VR on Meta Quest.' },
-    ],
-    stack: ['Unity', 'C#', 'Meta Quest', 'Blender'],
+    place: '1st place',
+    event: 'CSU VR Challenge 2025',
+    date: 'Nov 2025',
+    description: 'Built AgriVerse VR in Unity for Meta Quest with a team of three.',
+    image: { src: '/images/vr-check.png', alt: 'The AgriVerse VR team holding the 1st place check.' },
+    link: { href: 'https://www.engr.colostate.edu/se/2025-vr-challenge/', label: 'Winners page' },
   },
 ];

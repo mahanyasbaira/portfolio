@@ -1,18 +1,17 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { Menu } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { cn } from '@/lib/utils';
 import { profile } from '@/content/profile';
 
 const sections = [
-  { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'wins', label: 'Wins' },
   { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Certs' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -30,54 +29,44 @@ export function Nav() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all',
-        scrolled ? 'border-b border-[var(--border)] glass' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150',
+        scrolled ? 'glass border-line' : 'border-transparent',
       )}
     >
-      <nav className="container-prose flex h-16 items-center justify-between">
-        <Link href="#top" className="font-serif text-lg tracking-tight">
-          {profile.name.split(' ')[0]}
-          <span className="text-[var(--primary)]">.</span>
-        </Link>
-        <div className="hidden items-center gap-6 md:flex">
+      <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
+        <a href="#top" className="font-semibold">
+          {profile.name}
+        </a>
+        <div className="hidden items-center gap-4 lg:flex">
           {sections.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="text-sm text-[var(--fg-muted)] transition hover:text-[var(--fg)]"
-            >
+            <a key={s.id} href={`#${s.id}`} className="rounded px-1 text-muted transition-colors duration-150 hover:text-fg">
               {s.label}
             </a>
           ))}
           <ThemeToggle />
         </div>
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-elevated)]"
+            className="btn btn-secondary w-11 justify-center px-0"
           >
-            <span className="sr-only">Menu</span>
-            <div className="flex flex-col gap-1">
-              <span className="block h-0.5 w-4 bg-[var(--fg)]" />
-              <span className="block h-0.5 w-4 bg-[var(--fg)]" />
-              <span className="block h-0.5 w-4 bg-[var(--fg)]" />
-            </div>
+            <Menu className="h-4 w-4" aria-hidden />
           </button>
         </div>
       </nav>
       {open ? (
-        <div className="border-t border-[var(--border)] bg-[var(--bg-elevated)] md:hidden">
-          <div className="container-prose flex flex-col py-3">
+        <div className="border-t border-line bg-bg lg:hidden">
+          <div className="container-page flex flex-col py-2">
             {sections.map((s) => (
               <a
                 key={s.id}
                 href={`#${s.id}`}
                 onClick={() => setOpen(false)}
-                className="py-2 text-sm text-[var(--fg-muted)] transition hover:text-[var(--fg)]"
+                className="py-2 text-muted transition-colors duration-150 hover:text-fg"
               >
                 {s.label}
               </a>

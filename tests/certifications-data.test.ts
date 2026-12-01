@@ -7,20 +7,13 @@ describe('certifications data integrity', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('every cert has a name, issuer, category, and image', () => {
-    for (const c of certifications) {
-      expect(c.name).toBeTruthy();
-      expect(c.issuer).toBeTruthy();
-      expect(c.category).toBeTruthy();
-      expect(c.image).toMatch(/\.(png|jpg|jpeg|svg|webp)$/i);
-    }
+  it('lists Cloud Practitioner before AI Practitioner', () => {
+    expect(certifications.map((c) => c.id)).toEqual(['aws-cloud-practitioner', 'aws-ai-practitioner']);
   });
 
-  it('every verifyUrl is a valid https url', () => {
+  it('every cert links to an https verification page', () => {
     for (const c of certifications) {
-      if (c.verifyUrl) {
-        expect(c.verifyUrl).toMatch(/^https:\/\//);
-      }
+      expect(c.verifyUrl).toMatch(/^https:\/\//);
     }
   });
 });
