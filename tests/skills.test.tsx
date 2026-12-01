@@ -11,11 +11,10 @@ describe('SkillsSection', () => {
     }
   });
 
-  it('renders every individual skill name', () => {
+  it('renders every skill line', () => {
     render(<SkillsSection />);
-    const allItems = skillGroups.flatMap((g) => g.items);
-    for (const item of allItems) {
-      expect(screen.getAllByText(item.name).length).toBeGreaterThan(0);
+    for (const group of skillGroups) {
+      expect(screen.getByText(group.items.join(', '))).toBeInTheDocument();
     }
   });
 });
