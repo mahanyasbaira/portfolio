@@ -1,19 +1,16 @@
 export const profile = {
   name: 'Mahanyas Baira',
-  tagline: 'Student Systems Software Engineer',
+  tagline: 'Computer Science student at Colorado State University',
   headline:
-    'CS @ Colorado State building AI-first tools. ML research, hackathon wins, and systems that ship.',
-  location: 'Fort Collins, Colorado',
+    'I work on monitoring and provisioning for a Linux GPU cluster at CSU, and I build ML and web projects.',
+  education: 'B.S. Computer Science, expected May 2028. GPA 3.71.',
+  availability: 'Looking for a Summer 2027 software engineering internship. Open to relocating anywhere in the US.',
+  location: 'Fort Collins, CO',
   email: 'mahanyasbaira16@gmail.com',
+  siteUrl: 'https://mahanyas.vercel.app',
   links: {
+    linkedin: 'https://www.linkedin.com/in/mahanyasbaira/',
     github: 'https://github.com/mahanyasbaira',
-    linkedin: 'https://linkedin.com/in/mahanyasbaira',
     resume: '/Baira_Resume.pdf',
-    netlify: 'https://mahanyasbaira.netlify.app',
-    article: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/',
-    phishingPdf: 'https://collegian.com/wp-content/uploads/2025/09/Phishing-Blog-1-3.pdf',
-    letterOfRec:
-      'https://github.com/mahanyasbaira',
   },
-  githubUsername: 'mahanyasbaira',
 } as const;
