@@ -6,6 +6,8 @@ export type Experience = {
   dates: string;
   bullets: string[];
   stack: string[];
+  logo: string;
+  color: 'purple' | 'green' | 'amber' | 'pink';
 };
 
 export const experiences: Experience[] = [
@@ -20,6 +22,8 @@ export const experiences: Experience[] = [
       'Wrote Ansible pipelines for server provisioning, which cut deployment time 40%.',
       'Take on-call for Kafka and Linux incidents, and built a llama.cpp tool that searches our runbooks.',
     ],
+    logo: '/images/logos/engineering.png',
+    color: 'purple',
     stack: ['Ansible', 'Prometheus', 'Grafana', 'Kafka', 'Python', 'llama.cpp', 'Linux'],
   },
   {
@@ -33,6 +37,8 @@ export const experiences: Experience[] = [
       'Rewrote Bash scripts as tested Python packages covering 5,000+ endpoints, so reports run 2.4x faster.',
       'Wrote runbooks and technical docs with the security analysts.',
     ],
+    logo: '/images/logos/division-of-it.png',
+    color: 'green',
     stack: ['Python', 'Flask', 'SQL', 'Nessus', 'Tenable.sc', 'Bash'],
   },
   {
@@ -45,6 +51,8 @@ export const experiences: Experience[] = [
       'Built an NLP classifier over 11,000+ team interactions and raised F1 from 0.70 to 0.75 with feature engineering.',
       "Ran distributed PyTorch training on CSU's Falcon HPC cluster and AWS.",
     ],
+    logo: '/images/logos/computer-science.svg',
+    color: 'amber',
     stack: ['Python', 'PyTorch', 'NLP', 'AWS', 'SLURM'],
   },
 ];
