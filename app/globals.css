@@ -194,3 +194,21 @@
     -webkit-backdrop-filter: blur(12px);
   }
 }
+
+@layer utilities {
+  .cursor-blink {
+    animation: cursor-blink 1s steps(1) infinite;
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor-blink {
+      animation: none;
+    }
+  }
+}

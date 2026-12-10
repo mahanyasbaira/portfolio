@@ -8,16 +8,26 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 // FormSubmit forwards each submission to the inbox in the URL. No server of our own.
 const endpoint = `https://formsubmit.co/ajax/${profile.email}`;
 
-const fieldClass =
-  'w-full rounded-lg border border-line bg-bg px-4 py-3 text-base outline-none transition-colors duration-150 focus:border-green';
+const inputClass =
+  'w-full border-0 border-b border-[#334155] bg-transparent px-0 py-2 text-[#e2e8f0] placeholder:text-[#64748b] outline-none transition-colors duration-150 focus:border-[#4ade80] focus:ring-0';
+
+function Prompt({ children }: { children: string }) {
+  return (
+    <span className="text-sm">
+      <span className="text-[#4ade80]">❯</span> <span className="text-[#facc15]">{children}</span>
+    </span>
+  );
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
+  const [sender, setSender] = useState('');
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    setSender(data.name);
     setStatus('sending');
     try {
       const res = await fetch(endpoint, {
@@ -34,34 +44,52 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card mx-auto mt-8 grid max-w-3xl gap-4 p-6">
-      <h3 className="text-center text-xl font-bold">Send me a message</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1">
-          <span className="text-sm font-semibold text-muted">Name</span>
-          <input name="name" required autoComplete="name" className={fieldClass} />
-        </label>
-        <label className="grid gap-1">
-          <span className="text-sm font-semibold text-muted">Email</span>
-          <input name="email" type="email" required autoComplete="email" className={fieldClass} />
-        </label>
-      </div>
+    <form onSubmit={onSubmit} className="grid gap-5">
+      <p className="text-sm text-[#94a3b8]"># leave a message, it lands in my inbox</p>
       <label className="grid gap-1">
-        <span className="text-sm font-semibold text-muted">Message</span>
-        <textarea name="message" required rows={5} className={fieldClass} />
+        <Prompt>name</Prompt>
+        <input name="name" required autoComplete="name" placeholder="Ada Lovelace" className={inputClass} />
+      </label>
+      <label className="grid gap-1">
+        <Prompt>email</Prompt>
+        <input name="email" type="email" required autoComplete="email" placeholder="ada@company.com" className={inputClass} />
+      </label>
+      <label className="grid gap-1">
+        <Prompt>message</Prompt>
+        <textarea
+          name="message"
+          required
+          rows={4}
+          placeholder="Hey Mahanyas, we have an internship you'd like..."
+          className={`${inputClass} resize-none`}
+        />
       </label>
       {/* Bots fill hidden fields; FormSubmit drops anything with _honey set. */}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={status === 'sending'} className="btn btn-primary disabled:opacity-60">
-          {status === 'sending' ? 'Sending...' : 'Send Message'}
-        </button>
-        <p role="status" className="text-sm">
-          {status === 'sent' ? <span className="text-green">Thanks, your message was sent. I will get back to you soon.</span> : null}
-          {status === 'error' ? (
-            <span className="text-pink">Something went wrong. Please message me on LinkedIn instead.</span>
-          ) : null}
-        </p>
+      <button
+        type="submit"
+        disabled={status === 'sending'}
+        className="group flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#16a34a] px-6 font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#15803d] active:scale-[0.97] disabled:opacity-60"
+      >
+        <span className="text-[#bbf7d0]">$</span> ./send.sh
+        <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-1">
+          →
+        </span>
+      </button>
+      <div role="status" className="min-h-[3rem] text-sm">
+        {status === 'sending' ? <p className="text-[#94a3b8]">sending<span className="cursor-blink">...</span></p> : null}
+        {status === 'sent' ? (
+          <>
+            <p className="text-[#4ade80]">✓ delivered. thanks {sender}, I will reply soon.</p>
+            <p className="text-[#64748b]">process exited with code 0</p>
+          </>
+        ) : null}
+        {status === 'error' ? (
+          <>
+            <p className="text-[#f87171]">✗ send failed</p>
+            <p className="text-[#94a3b8]">try LinkedIn instead, it is the fastest way to reach me.</p>
+          </>
+        ) : null}
       </div>
     </form>
   );

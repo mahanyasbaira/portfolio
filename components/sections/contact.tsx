@@ -3,33 +3,64 @@ import { Section } from '@/components/section';
 import { profile } from '@/content/profile';
 import { GitHubIcon, LinkedInIcon } from '@/components/icons/brand';
 import { ContactForm } from '@/components/contact-form';
+import { TerminalTyper, type TermLine } from '@/components/terminal-typer';
 
-const items = [
-  { href: profile.links.linkedin, label: 'LinkedIn', text: 'Message me', Icon: LinkedInIcon, external: true },
-  { href: `mailto:${profile.email}`, label: 'Email', text: 'Send me an email', Icon: Mail, external: false },
-  { href: profile.links.github, label: 'GitHub', text: 'mahanyasbaira', Icon: GitHubIcon, external: true },
+const linkClass =
+  'inline-flex items-center gap-2 rounded px-1 text-[#e2e8f0] underline decoration-[#334155] underline-offset-4 transition-colors duration-150 hover:text-[#4ade80] hover:decoration-[#4ade80]';
+
+const lines: TermLine[] = [
+  { cmd: 'whoami', out: <p>{profile.name}, CS at Colorado State University</p> },
+  { cmd: 'cat status.txt', out: <p className="text-[#facc15]">{profile.availability}</p> },
+  {
+    cmd: 'ls ~/reach-me',
+    out: (
+      <ul className="grid gap-2">
+        <li>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <LinkedInIcon className="h-4 w-4 text-[#70b5f9]" /> linkedin
+          </a>{' '}
+          <span className="text-[#64748b]"># fastest reply</span>
+        </li>
+        <li>
+          <a href={`mailto:${profile.email}`} className={linkClass}>
+            <Mail className="h-4 w-4" aria-hidden /> {profile.email}
+          </a>
+        </li>
+        <li>
+          <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <GitHubIcon className="h-4 w-4" /> github
+          </a>
+        </li>
+        <li>
+          <a href={profile.links.resume} className={linkClass}>
+            <span aria-hidden>📄</span> resume.pdf
+          </a>
+        </li>
+      </ul>
+    ),
+  },
 ];
 
 export function ContactSection() {
   return (
     <Section id="contact" eyebrow="Get in touch" title="Contact Me">
-      <p className="mb-8 text-center text-muted">LinkedIn is the fastest way to reach me. Email works too.</p>
-      <ul className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
-        {items.map(({ href, label, text, Icon, external }) => (
-          <li key={label}>
-            <a
-              href={href}
-              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="card flex h-full flex-col items-center gap-2 p-6 text-center transition-colors duration-150 hover:border-fg"
-            >
-              <Icon className="h-7 w-7" aria-hidden />
-              <span className="font-bold">{label}</span>
-              <span className="break-all text-sm text-muted">{text}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <ContactForm />
+      <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#1e293b] bg-[#0b1020] text-sm shadow-[0_24px_60px_-20px_rgba(22,163,74,0.35)] md:text-base">
+        <div className="flex items-center gap-2 border-b border-[#1e293b] bg-[#111827] px-4 py-3" aria-hidden>
+          <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+          <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+          <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+          <span className="flex-1 text-center text-xs text-[#94a3b8]">mahanyas@csu: ~/contact</span>
+          <span className="w-12" />
+        </div>
+        <div className="grid md:grid-cols-2">
+          <div className="border-b border-[#1e293b] p-6 md:border-b-0 md:border-r">
+            <TerminalTyper lines={lines} />
+          </div>
+          <div className="p-6">
+            <ContactForm />
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }
