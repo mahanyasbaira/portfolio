@@ -48,17 +48,19 @@ export function ContactForm() {
       <p className="text-sm text-[#94a3b8]"># leave a message, it lands in my inbox</p>
       <label className="grid gap-1">
         <Prompt>name</Prompt>
-        <input name="name" required autoComplete="name" placeholder="Ada Lovelace" className={inputClass} />
+        <input name="name" required maxLength={100} autoComplete="name" placeholder="Ada Lovelace" className={inputClass} />
       </label>
       <label className="grid gap-1">
         <Prompt>email</Prompt>
-        <input name="email" type="email" required autoComplete="email" placeholder="ada@company.com" className={inputClass} />
+        <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="ada@company.com" className={inputClass} />
       </label>
       <label className="grid gap-1">
         <Prompt>message</Prompt>
         <textarea
           name="message"
           required
+          minLength={10}
+          maxLength={5000}
           rows={4}
           placeholder="Hey Mahanyas, we have an internship you'd like..."
           className={`${inputClass} resize-none`}
@@ -87,7 +89,17 @@ export function ContactForm() {
         {status === 'error' ? (
           <>
             <p className="text-[#f87171]">✗ send failed</p>
-            <p className="text-[#94a3b8]">try LinkedIn instead, it is the fastest way to reach me.</p>
+            <p className="text-[#94a3b8]">
+              try{' '}
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#4ade80]">
+                LinkedIn
+              </a>{' '}
+              or{' '}
+              <a href={`mailto:${profile.email}`} className="underline hover:text-[#4ade80]">
+                email me
+              </a>{' '}
+              directly.
+            </p>
           </>
         ) : null}
       </div>
