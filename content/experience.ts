@@ -52,7 +52,7 @@ export const experiences: Experience[] = [
     },
     press: {
       label: 'Quoted in The Rocky Mountain Collegian',
-      href: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/',
+      href: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/#:~:text=Mahanyas%20Baira%2C%20another%20cybersecurity%20intern',
     },
     color: 'green',
     stack: ['Python', 'Flask', 'SQL', 'Nessus', 'Tenable.sc', 'Bash'],
