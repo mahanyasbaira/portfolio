@@ -8,6 +8,7 @@ import { experiences } from '@/content/experience';
 import { projects } from '@/content/projects';
 import { wins } from '@/content/wins';
 import { profile } from '@/content/profile';
+import { guide } from '@/content/guide';
 import { cn } from '@/lib/utils';
 
 const colors = ['purple', 'green', 'amber', 'pink'] as const;
@@ -143,7 +144,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }} />
-      <Panels panels={panels} />
+      <Panels panels={panels} guide={guide} />
     </>
   );
 }

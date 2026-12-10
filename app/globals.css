@@ -3,36 +3,52 @@
 @tailwind utilities;
 
 @layer base {
-  /* Code editor palette: green is the accent, the other colors only mark timeline dots and card tops. */
+  /* Cool sky palette after cluely.com. The accent kept its old name, --green, so every component still reads it. */
   :root {
+    --sky-top: #dde2ee;
+    --sky-mid: #eceff6;
     --bg: #ffffff;
-    --bg-alt: #f4f5f7;
-    --raised: #e9eaee;
-    --fg: #1a1a1a;
-    --muted: #5a6478;
-    --border: #dcdde1;
-    --green: #16a34a;
-    --green-strong: #15803d;
-    --cyan: #0e7490;
-    --purple: #7c3aed;
+    --bg-alt: #f3f5fa;
+    --raised: #e5e9f2;
+    --fg: #19191d;
+    --muted: #556079;
+    --border: #d3d9e9;
+    --green: #2f6bff;
+    --green-strong: #1c4fe0;
+    --cyan: #1e82e0;
+    --purple: #7c5cf0;
     --amber: #d97706;
     --pink: #db2777;
+    --ridge-far: #c9d1e6;
+    --ridge-mid: #d6dcec;
+    --ridge-near: #e4e8f2;
+    --glow-a: #9fc2ff;
+    --glow-b: #a8e6e0;
+    --glow-c: #f3c6e6;
     color-scheme: light;
   }
 
   .dark {
-    --bg: #0f1115;
-    --bg-alt: #171a21;
-    --raised: #232733;
-    --fg: #e6e7ea;
-    --muted: #9aa3b5;
-    --border: #2c313c;
-    --green: #22c55e;
-    --green-strong: #16a34a;
-    --cyan: #22d3ee;
+    --sky-top: #0b1020;
+    --sky-mid: #0e1528;
+    --bg: #0f1526;
+    --bg-alt: #141c30;
+    --raised: #1c2540;
+    --fg: #e7eaf2;
+    --muted: #9aa6bf;
+    --border: #263049;
+    --green: #6b9bff;
+    --green-strong: #4a7dff;
+    --cyan: #5ab8ff;
     --purple: #a78bfa;
     --amber: #f59e0b;
     --pink: #f472b6;
+    --ridge-far: #18213a;
+    --ridge-mid: #141c33;
+    --ridge-near: #10172b;
+    --glow-a: #2a4fa8;
+    --glow-b: #1d5f68;
+    --glow-c: #5a2f6e;
     color-scheme: dark;
   }
 
@@ -53,8 +69,12 @@
     overflow: clip;
   }
 
+  html {
+    background-color: var(--sky-mid);
+  }
+
   body {
-    background-color: var(--bg);
+    background-color: transparent;
     color: var(--fg);
     font-size: 16px;
     line-height: 1.6;
@@ -151,14 +171,22 @@
     transition-duration: 80ms;
   }
 
+  /* Glossy blue pill: a soft highlight over a two-stop blue, like the buttons on cluely.com. */
   .btn-primary {
     background-color: var(--green-strong);
-    border-color: var(--green-strong);
+    background-image:
+      linear-gradient(176deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 70%),
+      linear-gradient(180deg, #5b93ff, #2f6bff);
+    border-color: #2f6bff;
     color: #ffffff;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 6px 20px -6px rgb(47 107 255 / 0.55);
   }
 
   .btn-primary:hover {
-    background-color: #166534;
+    background-color: var(--green-strong);
+    filter: brightness(1.08);
   }
 
   .btn-secondary {
@@ -176,7 +204,8 @@
   .card {
     border: 1px solid var(--border);
     border-radius: 20px;
-    background-color: var(--bg);
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.08);
   }
 
   .pill {
@@ -257,4 +286,47 @@
       animation: none;
     }
   }
+}
+
+/* Parrot guide: a slow idle bob and wing flick when perched, fast flapping in flight. */
+.parrot {
+  animation: parrot-bob 3.2s ease-in-out infinite;
+}
+.parrot-wing {
+  transform-box: fill-box;
+  transform-origin: 90% 10%;
+  animation: parrot-flick 6s ease-in-out infinite;
+}
+.parrot-flying {
+  animation: none;
+}
+.parrot-flying .parrot-wing {
+  animation: parrot-flap 0.22s ease-in-out infinite alternate;
+}
+.parrot-flying .parrot-feet {
+  opacity: 0;
+}
+.guide-bubble,
+.guide-text {
+  animation: bubble-in 220ms ease-out both;
+}
+@keyframes parrot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes parrot-flick {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-18deg); }
+  96% { transform: rotate(4deg); }
+}
+@keyframes parrot-flap {
+  from { transform: rotate(-38deg); }
+  to { transform: rotate(22deg); }
+}
+@keyframes bubble-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parrot, .parrot-wing, .guide-bubble, .guide-text { animation: none; }
 }

@@ -6,6 +6,7 @@ import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { CommandMenu } from '@/components/command-menu';
+import { Backdrop } from '@/components/backdrop';
 import { profile } from '@/content/profile';
 
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider>
           <SmoothScroll>
+            <Backdrop />
             <Nav />
             <main id="top">{children}</main>
             <Footer />

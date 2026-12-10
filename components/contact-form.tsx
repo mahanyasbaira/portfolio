@@ -71,9 +71,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="group flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#16a34a] px-6 font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#15803d] active:scale-[0.97] disabled:opacity-60"
+        className="group flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#2f6bff] px-6 font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#1c4fe0] active:scale-[0.97] disabled:opacity-60"
       >
-        <span className="text-[#bbf7d0]">$</span> ./send.sh
+        <span className="text-[#c7d7ff]">$</span> ./send.sh
         <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-1">
           →
         </span>

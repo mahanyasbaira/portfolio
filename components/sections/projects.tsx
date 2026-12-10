@@ -13,7 +13,7 @@ export function ProjectsSection({ as = 'h2' }: { as?: 'h1' | 'h2' } = {}) {
         <h3 className="mb-4 text-center text-xl font-bold">GitHub</h3>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`https://ghchart.rshah.org/16a34a/${githubUser}`}
+          src={`https://ghchart.rshah.org/2f6bff/${githubUser}`}
           alt="My GitHub contribution graph for the past year"
           className="w-full dark:opacity-90"
           loading="lazy"

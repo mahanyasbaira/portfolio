@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Snap from 'lenis/snap';
 import { useLenis } from '@/components/smooth-scroll';
 import { cn } from '@/lib/utils';
+import type { GuideLine } from '@/content/guide';
+import { ParrotGuide } from '@/components/home/parrot-guide';
 
 export type PanelDef = { id: string; label: string; content: ReactNode };
 
@@ -11,7 +13,7 @@ const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 // Full-screen panels. On a wheel or trackpad, one gesture glides to exactly the next panel.
 // Snapping stays off when a panel is taller than the screen, so nothing gets skipped.
-export function Panels({ panels }: { panels: PanelDef[] }) {
+export function Panels({ panels, guide }: { panels: PanelDef[]; guide?: GuideLine[] }) {
   const lenis = useLenis();
   const refs = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -125,6 +127,7 @@ export function Panels({ panels }: { panels: PanelDef[] }) {
           </button>
         ))}
       </nav>
+      {guide ? <ParrotGuide lines={guide} active={active} /> : null}
     </>
   );
 }
