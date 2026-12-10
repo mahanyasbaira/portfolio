@@ -4,7 +4,7 @@ export const profile = {
   headline:
     'I work on monitoring and provisioning for a Linux GPU cluster at CSU, and I build ML and web projects.',
   education: 'B.S. Computer Science, expected May 2028. GPA 3.71.',
-  availability: 'Looking for a Summer 2027 software engineering internship. Open to relocating anywhere in the US.',
+  availability: 'Looking for a Summer 2027 software engineering internship.',
   location: 'Fort Collins, CO',
   email: 'mahanyasbaira16@gmail.com',
   siteUrl: 'https://mahanyas.vercel.app',
