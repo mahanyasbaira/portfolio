@@ -36,10 +36,19 @@ export function ProjectsSection() {
               <div className="mt-4">
                 <Pills items={p.stack} />
               </div>
-              {p.repo ? (
-                <a href={p.repo} className="btn btn-secondary mt-6 self-start" target="_blank" rel="noopener noreferrer">
-                  View Code
-                </a>
+              {p.repo || p.link ? (
+                <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                  {p.repo ? (
+                    <a href={p.repo} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                      View Code
+                    </a>
+                  ) : null}
+                  {p.link ? (
+                    <a href={p.link.href} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                      {p.link.label}
+                    </a>
+                  ) : null}
+                </div>
               ) : null}
             </div>
           </BrowserCard>

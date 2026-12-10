@@ -15,8 +15,9 @@ export const wins: Win[] = [
     place: '1st place',
     event: 'Hack4Health 2026',
     date: '2026',
-    description: 'Built HybridHerd, a machine learning app for livestock health.',
+    description: 'Built HybridHerd, which detects livestock diseases early using real-time data and machine learning.',
     image: { src: '/images/hack4health-podium.jpg', alt: 'Mahanyas presenting HybridHerd at the Hack4Health podium.' },
+    link: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7447041145244925952/', label: 'More info' },
   },
   {
     id: 'csu-hackathon',

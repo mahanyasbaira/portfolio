@@ -2,6 +2,7 @@ import { Mail } from 'lucide-react';
 import { Section } from '@/components/section';
 import { profile } from '@/content/profile';
 import { GitHubIcon, LinkedInIcon } from '@/components/icons/brand';
+import { ContactForm } from '@/components/contact-form';
 
 const items = [
   { href: profile.links.linkedin, label: 'LinkedIn', text: 'Message me', Icon: LinkedInIcon, external: true },
@@ -28,6 +29,7 @@ export function ContactSection() {
           </li>
         ))}
       </ul>
+      <ContactForm />
     </Section>
   );
 }

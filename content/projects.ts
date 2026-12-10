@@ -6,20 +6,23 @@ export type Project = {
   bullets: string[];
   stack: string[];
   repo?: string;
+  link?: { href: string; label: string };
   image?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
   {
     id: 'cs314',
-    name: 'Team Software Engineering Project (CS 314)',
-    dates: 'Aug 2026 - Present',
-    summary: 'Course project on a five-engineer Agile team.',
+    name: 'Trip Planner (CS 314 Team Project)',
+    dates: 'Aug 2026 - Dec 2026',
+    summary: 'Full-stack trip planning web app built over five Agile sprints with a five-engineer team. Now on v5.2.',
     bullets: [
-      'I own one feature from requirements to release, and we shipped v1.1 and v1.2.',
-      "Review teammates' pull requests, and merged our Maven and npm setup into one build, test and run script.",
+      "Wrote 182 of the team's 483 commits and merged 72 pull requests.",
+      'Tour optimizer uses 2-opt and 3-opt and plans a 1,004 place trip in about half a second on our server.',
+      'Near and find search over MongoDB cities, MariaDB airports and 3,807 World Port Index seaports.',
+      '369 JUnit tests, and we hit 100% line and branch coverage in Sprint 3.',
     ],
-    stack: ['Java', 'Maven', 'npm', 'Git'],
+    stack: ['Java', 'Maven', 'MongoDB', 'MariaDB', 'JUnit', 'Postman', 'Git'],
   },
   {
     id: 'neurosync',
@@ -37,9 +40,10 @@ export const projects: Project[] = [
     id: 'hybridherd',
     name: 'HybridHerd',
     dates: '2026',
-    summary: 'Machine learning app for livestock health.',
-    bullets: ['Won 1st place at Hack4Health 2026.'],
+    summary: 'Early detection of livestock diseases using real-time data and machine learning.',
+    bullets: ['Built in three days with my team. Won 1st place at Hack4Health 2026.'],
     stack: ['Machine learning'],
+    link: { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7447041145244925952/', label: 'More info' },
   },
   {
     id: 'agriverse-vr',
@@ -48,5 +52,6 @@ export const projects: Project[] = [
     summary: 'VR world where you manage crops through a drought.',
     bullets: ['Built in Unity for Meta Quest with a team of three. Won 1st place at the CSU VR Challenge.'],
     stack: ['Unity', 'C#', 'Meta Quest'],
+    link: { href: 'https://www.engr.colostate.edu/se/2025-vr-challenge/', label: 'Winners page' },
   },
 ];
