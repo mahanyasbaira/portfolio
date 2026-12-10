@@ -7,12 +7,12 @@ export function HeroSection() {
     <section className="pb-12 pt-28 md:pt-36">
       <div className="container-page grid items-center gap-10 md:grid-cols-[300px_1fr] md:gap-16">
         <Image
-          src="/images/headshot.webp"
+          src="/images/mahanyas.webp"
           alt="Mahanyas Baira"
           width={300}
-          height={485}
+          height={375}
           priority
-          className="mx-auto h-auto w-44 rounded-[28px] object-cover md:w-[300px]"
+          className="mx-auto aspect-[4/5] h-auto w-48 rounded-[28px] border border-line object-cover md:w-[300px]"
         />
         <div className="text-center">
           <p className="comment text-sm font-semibold">Hello, I&apos;m</p>
@@ -24,6 +24,15 @@ export function HeroSection() {
             {profile.availability}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn border-[#0a66c2] bg-[#0a66c2] text-white hover:bg-[#004182]"
+            >
+              <LinkedInIcon className="h-4 w-4" />
+              Connect on LinkedIn
+            </a>
             <a href={profile.links.resume} className="btn btn-primary">
               Resume (PDF)
             </a>
@@ -37,7 +46,7 @@ export function HeroSection() {
               aria-label="LinkedIn"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 w-11 items-center justify-center rounded-full transition-opacity duration-150 hover:opacity-70"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-[#0a66c2] transition-opacity duration-150 hover:opacity-70 dark:text-[#70b5f9]"
             >
               <LinkedInIcon className="h-7 w-7" />
             </a>
