@@ -2,14 +2,14 @@
 
 import { useEffect, useRef } from 'react';
 
-// The sky climbs as you scroll: sunrise at the top of a page, then the cloud line, cruising
+// The sky climbs as you scroll: blue first light at the top of a page, then the cloud line, cruising
 // altitude and the stratosphere at the bottom. Drawn by a small WebGL shader with drifting
 // light and film grain. The ridges (Front Range, Horsetooth's notched top, the foothill by
 // campus) sit at ground level and sink away as you climb.
 
 // Three stops per altitude, top of the screen to bottom.
 const STAGES = [
-  ['#fee2ce', '#f7c3b8', '#e78da5'], // sunrise
+  ['#eaf2ff', '#d2e2ff', '#b4c9f2'], // first light, blue
   ['#b7e3fb', '#a8c8fd', '#e4c3ea'], // cloud line
   ['#64c5fc', '#5086fd', '#3a86eb'], // cruising
   ['#6c8cf6', '#6280ec', '#485487'], // stratosphere
@@ -76,7 +76,7 @@ void main() {
 
   // Slow light: a low sun that fades as you climb, and two pale glows that drift.
   float sun = orb(uv, vec2(0.72 + 0.03 * sin(t), 0.22 + 0.04 * cos(t * 0.7)), 0.28) * (1.0 - smoothstep(0.0, 0.45, u_alt));
-  col += vec3(1.0, 0.86, 0.72) * sun * 0.35;
+  col += vec3(0.93, 0.97, 1.0) * sun * 0.3;
   col += vec3(1.0) * orb(uv, vec2(0.2 + 0.08 * sin(t * 0.8), 0.7 + 0.05 * cos(t)), 0.35) * 0.16;
   col += vec3(0.85, 0.9, 1.0) * orb(uv, vec2(0.8 + 0.06 * cos(t * 0.6), 0.85), 0.3) * 0.12;
 
