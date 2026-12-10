@@ -8,6 +8,8 @@ export type Experience = {
   stack: string[];
   logo: string;
   logoWide?: boolean;
+  recommendation?: { quote: string; author: string; title: string; date: string; href: string };
+  press?: { label: string; href: string };
   color: 'purple' | 'green' | 'amber' | 'pink';
 };
 
@@ -36,10 +38,22 @@ export const experiences: Experience[] = [
     bullets: [
       'Built Flask services and scheduled SQL jobs to triage Nessus and Tenable.sc results for 10,000+ devices, cutting analyst response time 60%.',
       'Rewrote Bash scripts as tested Python packages covering 5,000+ endpoints, so reports run 2.4x faster.',
-      'Wrote runbooks and technical docs with the security analysts.',
+      'Wrote runbooks and technical docs with the security analysts, and made a phishing awareness infographic for students.',
     ],
     logo: '/images/logos/csu-system.png',
     logoWide: true,
+    recommendation: {
+      quote:
+        "Mahanyas was a great addition to our Cybersecurity internship team. He has the technical chops to get things done and figure out what he doesn't know. He also displayed good skill in managing projects and moving items forward without direct intervention.",
+      author: 'Kirk Wilkinson',
+      title: 'Managed Mahanyas directly on the cybersecurity team',
+      date: 'Jan 2026',
+      href: 'https://www.linkedin.com/in/mahanyasbaira/details/recommendations/',
+    },
+    press: {
+      label: 'Quoted in The Rocky Mountain Collegian',
+      href: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/',
+    },
     color: 'green',
     stack: ['Python', 'Flask', 'SQL', 'Nessus', 'Tenable.sc', 'Bash'],
   },

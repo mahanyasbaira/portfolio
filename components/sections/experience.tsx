@@ -44,6 +44,24 @@ export function ExperienceSection() {
               <div className="mt-4">
                 <Pills items={e.stack} />
               </div>
+              {e.recommendation ? (
+                <figure className="mt-5 rounded-xl border border-line bg-bg-alt p-4">
+                  <blockquote className="italic">&ldquo;{e.recommendation.quote}&rdquo;</blockquote>
+                  <figcaption className="mt-2 text-sm text-muted">
+                    {e.recommendation.author}, {e.recommendation.title}, {e.recommendation.date}.{' '}
+                    <a href={e.recommendation.href} className="link" target="_blank" rel="noopener noreferrer">
+                      View recommendation on LinkedIn
+                    </a>
+                  </figcaption>
+                </figure>
+              ) : null}
+              {e.press ? (
+                <p className="mt-3 text-sm">
+                  <a href={e.press.href} className="link" target="_blank" rel="noopener noreferrer">
+                    {e.press.label}
+                  </a>
+                </p>
+              ) : null}
             </article>
           </li>
         ))}

@@ -8,7 +8,7 @@ import { profile } from '@/content/profile';
 
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
-const title = `${profile.name} - ${profile.tagline}`;
+const title = `${profile.name} | Software Engineer and CS Student at Colorado State University`;
 const description =
   'Mahanyas Baira is a Computer Science student at Colorado State University in Fort Collins, CO. Infrastructure and cybersecurity software internships at CSU, ML research, NeuroSync, and 1st place at Hack4Health 2026.';
 
@@ -20,6 +20,7 @@ const personJsonLd = {
       '@type': 'Person',
       '@id': `${profile.siteUrl}/#person`,
       name: profile.name,
+      alternateName: 'Mahanyas',
       givenName: 'Mahanyas',
       familyName: 'Baira',
       url: profile.siteUrl,
@@ -32,6 +33,10 @@ const personJsonLd = {
       sameAs: [profile.links.linkedin, profile.links.github],
       knowsAbout: ['Python', 'Java', 'TypeScript', 'Linux', 'AWS', 'Machine Learning', 'PyTorch', 'Next.js', 'Ansible', 'Cybersecurity'],
       award: ['1st place, Hack4Health 2026', '2nd place, CSU Spring 2026 Hackathon', '1st place, CSU VR Challenge 2025'],
+      subjectOf: [
+        { '@type': 'NewsArticle', headline: 'CSU System IT dept. staff, interns guard against student scams', url: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/' },
+        { '@type': 'NewsArticle', headline: 'Hackathon connects CSU students with industry leaders through real-world challenges', url: 'https://source.colostate.edu/hackathon-connects-csu-students-with-industry-leaders-through-real-world-challenges/' },
+      ],
       hasCredential: ['AWS Certified Cloud Practitioner', 'AWS Certified AI Practitioner'],
     },
     {

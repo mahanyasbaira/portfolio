@@ -41,7 +41,7 @@ export function llmsIndex() {
     '',
     '## Projects',
     '',
-    ...projects.map((p) => `- ${p.name} (${p.dates}): ${p.summary}`),
+    ...projects.map((p) => `- [${p.name}](${site}/projects/${p.id}) (${p.dates}): ${p.summary}`),
     '',
     '## Awards',
     '',

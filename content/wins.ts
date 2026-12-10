@@ -25,11 +25,11 @@ export const wins: Win[] = [
     event: 'CSU Spring 2026 Hackathon',
     date: 'Apr 2026',
     description:
-      'Agricultural risk track sponsored by NASA, USDA, AWS, Databricks and Esri. Vishnu Peesapati and I built a ranking pipeline over 1,200+ cargo routes from USDA APHIS data that hit 90% precision in the top 10.',
+      'Agricultural risk track sponsored by NASA, USDA, AWS, Databricks and Esri. Our team of four, with Vishnu Peesapati, built a ranking pipeline over 1,200+ cargo routes from USDA APHIS data that hit 90% precision in the top 10.',
     image: { src: '/images/nasa-usda-hackathon.jpg', alt: 'Recommendation letter and badges from the NASA and USDA hackathon.' },
     link: {
       href: 'https://source.colostate.edu/hackathon-connects-csu-students-with-industry-leaders-through-real-world-challenges/',
-      label: 'CSU SOURCE article',
+      label: 'Featured in CSU SOURCE',
     },
   },
   {
