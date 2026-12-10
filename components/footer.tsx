@@ -1,126 +1,229 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { profile } from '@/content/profile';
 import { CurrentYear } from '@/components/current-year';
 
-// The front range with Horsetooth's notched twin top, in a 1440x200 box.
-const RIDGE =
-  'M0 150 C120 140 230 128 330 122 L690 110 C752 106 796 98 826 88 L842 70 L856 69 L864 83 L873 83 L884 65 L899 65 L914 89 C962 97 1042 107 1142 117 C1262 129 1362 140 1440 144';
+const pages = [
+  { href: '/experience', label: 'Experience' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
 
-// The name rises from behind the ridge like a sunrise as the footer scrolls in, and the ridge
-// line draws itself from left to right. A slow glint of light keeps running along the ridge.
+const elsewhere = [
+  { href: profile.links.linkedin, label: 'LinkedIn' },
+  { href: profile.links.github, label: 'GitHub' },
+  { href: profile.links.devpost, label: 'Devpost' },
+];
+
+// A painted dusk over Horsetooth and the reservoir. The camera pushes in slowly as the footer
+// scrolls into view, the painting leans a little toward the cursor, and snow drifts across it
+// while a few stars come out over the ridge.
 export function Footer() {
   const rootRef = useRef<HTMLElement>(null);
-  const wordRef = useRef<HTMLParagraphElement>(null);
-  const lineRef = useRef<SVGPathElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    const word = wordRef.current;
-    const line = lineRef.current;
-    if (!root || !word || !line) return;
+    const scene = sceneRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !scene || !canvas) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = canvas.getContext('2d');
 
-    const apply = (p: number) => {
-      word.style.transform = `translateY(${(1 - p) * 55}%)`;
-      word.style.opacity = String(0.25 + p * 0.75);
-      line.style.strokeDashoffset = String(1000 * (1 - p));
+    let push = 0;
+    let pushGoal = 0;
+    const lean = { x: 0, y: 0 };
+    let leanGoal = { x: 0, y: 0 };
+    let visible = false;
+    let frame = 0;
+    let last = 0;
+
+    const flakes = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.6 + Math.random() * 1.6,
+      speed: 0.008 + Math.random() * 0.02,
+      sway: Math.random() * Math.PI * 2,
+    }));
+    const stars = Array.from({ length: 40 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.35,
+      r: 0.4 + Math.random() * 0.9,
+      phase: Math.random() * Math.PI * 2,
+    }));
+
+    const size = () => {
+      const scale = Math.min(window.devicePixelRatio, 2);
+      canvas.width = Math.round(canvas.clientWidth * scale);
+      canvas.height = Math.round(canvas.clientHeight * scale);
     };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      apply(1);
-      return;
-    }
-
-    const target = () => {
+    const progress = () => {
       const r = root.getBoundingClientRect();
       return Math.min(1, Math.max(0, (window.innerHeight - r.top) / r.height));
     };
 
-    let shown = target();
-    let frame = 0;
-    apply(shown);
+    const draw = (now: number) => {
+      push += (pushGoal - push) * 0.06;
+      lean.x += (leanGoal.x - lean.x) * 0.05;
+      lean.y += (leanGoal.y - lean.y) * 0.05;
+      scene.style.transform = `translate3d(${lean.x * -14}px, ${lean.y * -8}px, 0) scale(${1.12 - push * 0.08})`;
 
-    // Eased toward the scroll position, so a snap to the bottom still reads as a rise.
-    const tick = () => {
-      const goal = target();
-      shown += (goal - shown) * 0.12;
-      apply(shown);
-      frame = Math.abs(goal - shown) > 0.001 ? requestAnimationFrame(tick) : 0;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      const t = now / 1000;
+      const dpr = w / Math.max(1, canvas.clientWidth);
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.3 + s.phase));
+        ctx.fillStyle = `rgba(235,242,255,${a})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const f of flakes) {
+        f.y += f.speed / 30;
+        if (f.y > 1.02) {
+          f.y = -0.02;
+          f.x = Math.random();
+        }
+        const x = (f.x + Math.sin(t * 0.6 + f.sway) * 0.01 - lean.x * 0.01 * f.r) * w;
+        ctx.fillStyle = `rgba(255,255,255,${0.25 + f.r * 0.15})`;
+        ctx.beginPath();
+        ctx.arc(x, f.y * h, f.r * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      if (now - last < 33) return;
+      last = now;
+      draw(now);
+    };
+    const start = () => {
+      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(loop);
+    };
+    const stop = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    size();
+    if (reduce) {
+      push = pushGoal = 1;
+      draw(0);
+      return;
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
+    io.observe(root);
+
+    const onScroll = () => {
+      pushGoal = progress();
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!visible) return;
+      leanGoal = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 };
+    };
+    const onVisibility = () => (document.hidden ? stop() : start());
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      stop();
+      io.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('resize', size);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
-  const first = profile.name.split(' ')[0].toLowerCase();
-
   return (
-    <footer ref={rootRef} className="relative mt-16 overflow-hidden">
-      <div aria-hidden className="relative h-[clamp(150px,24vw,330px)] select-none">
-        <svg
-          className="absolute inset-x-0 bottom-0 h-[80%] w-full opacity-80"
-          viewBox="0 0 1440 200"
-          preserveAspectRatio="xMidYMax slice"
-        >
-          <path
-            fill="var(--ridge-far)"
-            d="M0 132 L70 104 L130 116 L210 74 L270 90 L340 50 L395 64 L455 30 L500 27 L545 50 L625 40 L705 76 L785 54 L860 84 L940 60 L1020 90 L1100 68 L1185 96 L1265 76 L1350 102 L1440 88 V200 H0 Z"
+    <footer ref={rootRef} className="relative mt-16 overflow-hidden text-white">
+      <div className="relative min-h-[600px] md:aspect-[16/8] md:min-h-0">
+        <div aria-hidden className="footer-fade absolute inset-0 overflow-hidden">
+          <div
+            ref={sceneRef}
+            className="absolute inset-0 bg-cover bg-center will-change-transform"
+            style={{ backgroundImage: 'url(/images/footer-horsetooth.webp)', transform: 'scale(1.12)' }}
           />
-        </svg>
-        <p
-          ref={wordRef}
-          className="footer-word absolute inset-x-0 bottom-[6%] whitespace-nowrap text-center font-bold leading-[0.8] tracking-tight will-change-transform"
-        >
-          {first}
-        </p>
-        <svg
-          className="absolute inset-x-0 bottom-0 h-[62%] w-full"
-          viewBox="0 0 1440 200"
-          preserveAspectRatio="xMidYMax slice"
-        >
-          <defs>
-            <linearGradient id="ridge-line" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="var(--cyan)" stopOpacity="0" />
-              <stop offset="0.5" stopColor="var(--cyan)" />
-              <stop offset="1" stopColor="var(--green)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d={`${RIDGE} V200 H0 Z`} fill="var(--ridge-near)" />
-          <path
-            ref={lineRef}
-            d={RIDGE}
-            fill="none"
-            stroke="url(#ridge-line)"
-            strokeWidth="1.5"
-            pathLength={1000}
-            strokeDasharray="1000"
-            strokeDashoffset="1000"
-          />
-          <path
-            className="ridge-glint"
-            d={RIDGE}
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinecap="round"
-            pathLength={1000}
-          />
-        </svg>
-      </div>
-      <div className="relative bg-[var(--ridge-near)] pb-28 text-center text-sm text-muted md:pb-24">
-        <p>
+          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+          <div className="footer-scrim absolute inset-0" />
+        </div>
+
+        <div className="container-page relative grid grid-cols-2 gap-8 pt-32 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10 md:pt-40">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className="text-lg font-bold">
+              mahanyas<span className="text-[#9fc2ff]">.dev</span>
+            </Link>
+            <p className="mt-3 max-w-xs text-sm text-white/75">
+              Computer science student at Colorado State University, in Fort Collins.
+            </p>
+          </div>
+          <FooterColumn title="Pages">
+            {pages.map((p) => (
+              <FooterLink key={p.href} href={p.href}>
+                {p.label}
+              </FooterLink>
+            ))}
+          </FooterColumn>
+          <FooterColumn title="Elsewhere">
+            {elsewhere.map((p) => (
+              <FooterLink key={p.href} href={p.href} external>
+                {p.label}
+              </FooterLink>
+            ))}
+          </FooterColumn>
+          <FooterColumn title="Reach me">
+            <FooterLink href={`mailto:${profile.email}`}>Email</FooterLink>
+            <FooterLink href={profile.links.resume}>Resume (PDF)</FooterLink>
+          </FooterColumn>
+        </div>
+
+        <p className="absolute inset-x-0 bottom-0 pb-24 text-center text-xs text-white/70 md:pb-8">
           &copy; <CurrentYear /> {profile.name}. Built with Next.js.
         </p>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold text-white/55">{title}</p>
+      <ul className="mt-3 space-y-2 text-sm">{children}</ul>
+    </div>
+  );
+}
+
+function FooterLink({ href, external, children }: { href: string; external?: boolean; children: React.ReactNode }) {
+  const className = 'text-white/85 transition-colors hover:text-white focus-visible:text-white';
+  return (
+    <li>
+      {external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+          {children}
+        </a>
+      ) : (
+        <Link href={href} className={className}>
+          {children}
+        </Link>
+      )}
+    </li>
   );
 }

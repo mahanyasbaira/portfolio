@@ -41,7 +41,7 @@ function obstacles(panel: HTMLElement | null): Rect[] {
     if (r.width * r.height > W * H * 0.5) return; // a wrapper, not content
     out.push({ x: r.left, y: r.top, w: r.width, h: r.height });
   };
-  document.querySelectorAll('header, nav').forEach(add);
+  document.querySelectorAll('header, nav, footer a, footer p').forEach(add);
   panel?.querySelectorAll(CONTENT).forEach(add);
   return out;
 }
