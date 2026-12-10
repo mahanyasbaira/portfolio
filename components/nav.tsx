@@ -1,30 +1,22 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { profile } from '@/content/profile';
 import { cn } from '@/lib/utils';
 
-const sections = [
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'wins', label: 'Wins' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+const pages = [
+  { href: '/experience', label: 'Experience' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ];
 
-// Links written as self-closing JSX tags: <Experience />
-function TagLabel({ label }: { label: string }) {
-  return (
-    <>
-      <span className="text-muted">&lt;</span>
-      {label}
-      <span className="text-muted"> /&gt;</span>
-    </>
-  );
-}
-
 export function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -35,30 +27,55 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [pathname]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150',
-        scrolled ? 'glass border-line' : 'border-transparent',
+        scrolled || open ? 'glass border-line' : 'border-transparent',
       )}
     >
-      <nav className="container-page flex h-16 items-center justify-between lg:justify-center" aria-label="Main">
-        <a href="#top" className="font-bold text-green lg:hidden">
-          &lt;MB /&gt;
-        </a>
-        <div className="hidden items-center gap-8 lg:flex">
-          {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded px-1 text-lg transition-colors duration-150 hover:text-green">
-              <TagLabel label={s.label} />
-            </a>
+      <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
+        <Link href="/" className="font-semibold tracking-tight">
+          {profile.name}
+        </Link>
+        <div className="hidden items-center gap-1 md:flex">
+          {pages.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              aria-current={isActive(p.href) ? 'page' : undefined}
+              className={cn(
+                'rounded-md px-3 py-2 text-sm transition-colors duration-150',
+                isActive(p.href) ? 'text-fg' : 'text-muted hover:text-fg',
+              )}
+            >
+              {p.label}
+              <span
+                aria-hidden
+                className={cn(
+                  'mx-auto mt-0.5 block h-px bg-green transition-transform duration-200 ease-out',
+                  isActive(p.href) ? 'scale-x-100' : 'scale-x-0',
+                )}
+              />
+            </Link>
           ))}
+          <a
+            href={profile.links.resume}
+            className="ml-2 rounded-md px-3 py-2 text-sm text-muted transition-colors duration-150 hover:text-fg"
+          >
+            Resume
+          </a>
           <ThemeToggle />
         </div>
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
             className="btn btn-secondary w-11 px-0"
@@ -68,18 +85,21 @@ export function Nav() {
         </div>
       </nav>
       {open ? (
-        <div className="border-t border-line bg-bg lg:hidden">
+        <div className="border-t border-line md:hidden">
           <div className="container-page flex flex-col py-2">
-            {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                onClick={() => setOpen(false)}
-                className="py-2 text-lg transition-colors duration-150 hover:text-green"
+            {pages.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                aria-current={isActive(p.href) ? 'page' : undefined}
+                className={cn('py-3 text-lg', isActive(p.href) ? 'text-green' : 'text-fg')}
               >
-                <TagLabel label={s.label} />
-              </a>
+                {p.label}
+              </Link>
             ))}
+            <a href={profile.links.resume} className="py-3 text-lg">
+              Resume
+            </a>
           </div>
         </div>
       ) : null}

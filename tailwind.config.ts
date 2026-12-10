@@ -6,7 +6,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        mono: ['var(--font-mono)', 'Fira Code', 'monospace'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'monospace'],
       },
       colors: {
         bg: 'var(--bg)',
@@ -16,10 +17,6 @@ const config: Config = {
         muted: 'var(--muted)',
         line: 'var(--border)',
         green: 'var(--green)',
-        cyan: 'var(--cyan)',
-        purple: 'var(--purple)',
-        amber: 'var(--amber)',
-        pink: 'var(--pink)',
       },
     },
   },

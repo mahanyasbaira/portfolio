@@ -10,7 +10,6 @@ export type Experience = {
   logoWide?: boolean;
   recommendation?: { quote: string; author: string; title: string; date: string; href: string };
   press?: { label: string; href: string };
-  color: 'purple' | 'green' | 'amber' | 'pink';
 };
 
 export const experiences: Experience[] = [
@@ -26,7 +25,6 @@ export const experiences: Experience[] = [
       'Take on-call for Kafka and Linux incidents, and built a llama.cpp tool that searches our runbooks.',
     ],
     logo: '/images/logos/engineering.png',
-    color: 'purple',
     stack: ['Ansible', 'Prometheus', 'Grafana', 'Kafka', 'Python', 'llama.cpp', 'Linux'],
   },
   {
@@ -54,7 +52,6 @@ export const experiences: Experience[] = [
       label: 'Quoted in The Rocky Mountain Collegian',
       href: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/#:~:text=Mahanyas%20Baira%2C%20another%20cybersecurity%20intern',
     },
-    color: 'green',
     stack: ['Python', 'Flask', 'SQL', 'Nessus', 'Tenable.sc', 'Bash'],
   },
   {
@@ -68,7 +65,6 @@ export const experiences: Experience[] = [
       "Ran distributed PyTorch training on CSU's Falcon HPC cluster and AWS.",
     ],
     logo: '/images/logos/computer-science.svg',
-    color: 'amber',
     stack: ['Python', 'PyTorch', 'NLP', 'AWS', 'SLURM'],
   },
 ];

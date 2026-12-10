@@ -1,11 +1,13 @@
-import { Section } from '@/components/section';
 import { SkillsPlayground } from '@/components/skills-playground';
 import { skillGroups } from '@/content/skills';
 
 export function SkillsSection() {
   return (
-    <Section id="skills" eyebrow="Tools I use" title="Skills">
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading" className="mb-6 text-2xl font-semibold">
+        Skills
+      </h2>
       <SkillsPlayground groups={skillGroups} />
-    </Section>
+    </section>
   );
 }

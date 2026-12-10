@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono } from 'next/font/google';
+import { Geist, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
+import { SmoothScroll } from '@/components/smooth-scroll';
 import { profile } from '@/content/profile';
 
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const title = `${profile.name} | Software Engineer and CS Student at Colorado State University`;
@@ -67,12 +69,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${mono.variable} font-mono`}>
+      <body className={`${sans.variable} ${mono.variable}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider>
-          <Nav />
-          <main id="top">{children}</main>
-          <Footer />
+          <SmoothScroll>
+            <Nav />
+            <main id="top">{children}</main>
+            <Footer />
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>
