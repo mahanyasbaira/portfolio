@@ -292,25 +292,70 @@
 
 /* Parrot guide: a slow idle bob and wing flick when perched, fast flapping in flight. */
 .parrot {
+  overflow: visible;
   animation: parrot-bob 3.2s ease-in-out infinite;
 }
 .parrot-wing {
   transform-box: fill-box;
   transform-origin: 90% 10%;
+}
+.parrot-wing-near {
   animation: parrot-flick 6s ease-in-out infinite;
+}
+.parrot-wing-far {
+  opacity: 0;
+}
+.parrot-jaw {
+  transform-box: fill-box;
+  transform-origin: 10% 20%;
 }
 .parrot-flying {
   animation: none;
 }
-.parrot-flying .parrot-wing {
-  animation: parrot-flap 0.22s ease-in-out infinite alternate;
+/* Both wings beat together: the near one sweeps down past the body, the far one peeks over the back. */
+.parrot-flying .parrot-wing-near {
+  animation: parrot-flap 0.2s ease-in-out infinite alternate;
+}
+.parrot-flying .parrot-wing-far {
+  opacity: 1;
+  animation: parrot-flap-far 0.2s ease-in-out infinite alternate;
 }
 .parrot-flying .parrot-feet {
   opacity: 0;
 }
-.guide-bubble,
-.guide-text {
-  animation: bubble-in 220ms ease-out both;
+.parrot-talking .parrot-jaw {
+  animation: parrot-talk 0.18s ease-in-out infinite alternate;
+}
+.guide-bubble {
+  animation: bubble-in 260ms ease-out both;
+}
+.guide-word {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.guide-word-on {
+  opacity: 1;
+}
+.guide-tail-left::before,
+.guide-tail-right::before {
+  content: '';
+  position: absolute;
+  bottom: 22px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: inherit;
+  transform: rotate(45deg);
+}
+.guide-tail-left::before {
+  left: -8px;
+  border-top: 0;
+  border-right: 0;
+}
+.guide-tail-right::before {
+  right: -8px;
+  border-bottom: 0;
+  border-left: 0;
 }
 @keyframes parrot-bob {
   0%, 100% { transform: translateY(0); }
@@ -322,7 +367,15 @@
   96% { transform: rotate(4deg); }
 }
 @keyframes parrot-flap {
-  from { transform: rotate(-38deg); }
+  from { transform: rotate(-70deg) scaleY(1.15); }
+  to { transform: rotate(38deg) scaleY(0.8); }
+}
+@keyframes parrot-flap-far {
+  from { transform: rotate(50deg) scaleY(1.2); }
+  to { transform: rotate(-30deg) scaleY(0.7); }
+}
+@keyframes parrot-talk {
+  from { transform: rotate(0deg); }
   to { transform: rotate(22deg); }
 }
 @keyframes bubble-in {
@@ -330,7 +383,8 @@
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .parrot, .parrot-wing, .guide-bubble, .guide-text { animation: none; }
+  .parrot, .parrot-wing, .parrot-jaw, .guide-bubble { animation: none !important; }
+  .guide-word { transition: none; }
 }
 
 /* The photo's straight bottom edge hides behind a small ridge that melts into the backdrop. */
