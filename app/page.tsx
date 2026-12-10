@@ -159,6 +159,20 @@ const panels: PanelDef[] = [
   { id: 'contact', label: 'Contact', content: contact },
 ];
 
+// Tells Google this page is the profile of the person described in the site-wide Person data.
+const profilePageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: profile.siteUrl,
+  name: profile.name,
+  mainEntity: { '@type': 'Person', '@id': `${profile.siteUrl}/#person`, name: profile.name, url: profile.siteUrl },
+};
+
 export default function Home() {
-  return <Panels panels={panels} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }} />
+      <Panels panels={panels} />
+    </>
+  );
 }
