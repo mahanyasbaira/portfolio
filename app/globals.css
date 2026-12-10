@@ -11,10 +11,10 @@
     --bg: #ffffff;
     --bg-alt: #f3f5fa;
     --raised: #e5e9f2;
-    --fg: #19191d;
-    --muted: #3e4860;
+    --fg-base: #19191d;
+    --muted-base: #3e4860;
     --border: #d3d9e9;
-    --green: #2f6bff;
+    --green-base: #2f6bff;
     --green-strong: #1c4fe0;
     --cyan: #1e82e0;
     --purple: #7c5cf0;
@@ -36,10 +36,10 @@
     --bg: #0f1526;
     --bg-alt: #141c30;
     --raised: #1c2540;
-    --fg: #e7eaf2;
-    --muted: #b0bad0;
+    --fg-base: #e7eaf2;
+    --muted-base: #b0bad0;
     --border: #263049;
-    --green: #6b9bff;
+    --green-base: #6b9bff;
     --green-strong: #4a7dff;
     --cyan: #5ab8ff;
     --purple: #a78bfa;
@@ -75,20 +75,32 @@
     background-color: var(--sky-mid);
   }
 
-  /* Text that sits straight on the moving halftone gets a soft halo in the page colour, so it
-     stays readable whether a bright or dark patch of dots drifts behind it. */
-  main {
-    text-shadow: 0 0 1px var(--bg), 0 0 6px color-mix(in srgb, var(--bg) 70%, transparent);
+  :root {
+    --fg: var(--fg-base);
+    --muted: var(--muted-base);
+    --green: var(--green-base);
   }
-  .dark main {
-    text-shadow: 0 0 1px var(--bg), 0 0 6px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg);
+
+  /* Text that sits straight on the sky takes its ink from the backdrop, which sets --sky-* as
+     the sky changes colour while you scroll, plus a halo in the opposite tone. Cards, buttons and
+     images keep the normal theme colours because they have their own surface. */
+  main {
+    --fg: var(--sky-fg, var(--fg-base));
+    --muted: var(--sky-muted, var(--muted-base));
+    --green: var(--sky-accent, var(--green-base));
+    color: var(--fg);
+    text-shadow:
+      0 0 1px var(--sky-halo, var(--bg)),
+      0 0 6px var(--sky-halo, var(--bg)),
+      0 0 16px var(--sky-halo, var(--bg));
+    transition: color 0.4s ease-out;
   }
   main .card,
   main .btn,
-  main figure,
-  .dark main .card,
-  .dark main .btn,
-  .dark main figure {
+  main figure {
+    --fg: var(--fg-base);
+    --muted: var(--muted-base);
+    --green: var(--green-base);
     text-shadow: none;
   }
 

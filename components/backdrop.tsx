@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { hexToRgb, skyInk } from './sky-ink';
 
 // The sky climbs as you scroll: blue first light at the top of a page, then the cloud line, cruising
 // altitude and the stratosphere at the bottom. Drawn by a small WebGL shader with drifting
@@ -106,10 +107,6 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-function hexToRgb(hex: string) {
-  const n = parseInt(hex.slice(1), 16);
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-}
 
 function progress() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -176,6 +173,20 @@ export function Backdrop() {
     let lastY = window.scrollY;
     let stir = 0;
 
+    // Only touch the page styles when the ink actually changes, not on every frame.
+    let inkKey = '';
+    const setInk = (a: number, isDark: boolean) => {
+      const key = `${isDark}${Math.round(a * 40)}`;
+      if (key === inkKey) return;
+      inkKey = key;
+      const ink = skyInk(STAGES, a, isDark);
+      const root = document.documentElement.style;
+      root.setProperty('--sky-fg', ink.fg);
+      root.setProperty('--sky-muted', ink.muted);
+      root.setProperty('--sky-accent', ink.accent);
+      root.setProperty('--sky-halo', ink.halo);
+    };
+
     const draw = (now: number) => {
       shown += (alt - shown) * 0.08;
       const dark = document.documentElement.classList.contains('dark') ? 1 : 0;
@@ -189,6 +200,7 @@ export function Backdrop() {
       gl.uniform1f(uAlt, shown);
       gl.uniform1f(uDark, dark);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      setInk(shown, dark === 1);
       if (ridges) {
         ridges.style.transform = `translateY(${shown * 45}%)`;
         ridges.style.opacity = String(1 - shown * 0.9);

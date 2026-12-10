@@ -195,7 +195,7 @@ export function Footer() {
         </div>
 
         <p className="absolute inset-x-0 bottom-0 pb-24 text-center text-xs text-white/70 md:pb-8">
-          <CurrentYear /> Copyright {profile.name}
+          &copy; <CurrentYear /> {profile.name}
         </p>
       </div>
     </footer>
