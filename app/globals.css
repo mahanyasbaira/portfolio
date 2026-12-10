@@ -5,8 +5,9 @@
 @layer base {
   /* Cool sky palette after cluely.com. The accent kept its old name, --green, so every component still reads it. */
   :root {
-    --sky-top: #dde2ee;
-    --sky-mid: #eceff6;
+    --sky-top: #fff1e7;
+    --sky-mid: #fbe3dc;
+    --sky-low: #f4cbd6;
     --bg: #ffffff;
     --bg-alt: #f3f5fa;
     --raised: #e5e9f2;
@@ -19,9 +20,9 @@
     --purple: #7c5cf0;
     --amber: #d97706;
     --pink: #db2777;
-    --ridge-far: #c9d1e6;
-    --ridge-mid: #d6dcec;
-    --ridge-near: #e4e8f2;
+    --ridge-far: #d9cbe3;
+    --ridge-mid: #c9bddf;
+    --ridge-near: #bdb3dc;
     --glow-a: #9fc2ff;
     --glow-b: #a8e6e0;
     --glow-c: #f3c6e6;
@@ -31,6 +32,7 @@
   .dark {
     --sky-top: #0b1020;
     --sky-mid: #0e1528;
+    --sky-low: #151a33;
     --bg: #0f1526;
     --bg-alt: #141c30;
     --raised: #1c2540;

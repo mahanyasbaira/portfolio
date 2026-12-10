@@ -1,26 +1,200 @@
-// Fixed sky behind every page. The three ridgelines are loosely the Front Range, the notched top of
-// Horsetooth Rock and the low foothill west of campus, drawn soft and pale so they read as texture.
+'use client';
+
+import { useEffect, useRef } from 'react';
+
+// The sky climbs as you scroll: sunrise at the top of a page, then the cloud line, cruising
+// altitude and the stratosphere at the bottom. Drawn by a small WebGL shader with drifting
+// light and film grain. The ridges (Front Range, Horsetooth's notched top, the foothill by
+// campus) sit at ground level and sink away as you climb.
+
+// Three stops per altitude, top of the screen to bottom.
+const STAGES = [
+  ['#fee2ce', '#f7c3b8', '#e78da5'], // sunrise
+  ['#b7e3fb', '#a8c8fd', '#e4c3ea'], // cloud line
+  ['#64c5fc', '#5086fd', '#3a86eb'], // cruising
+  ['#6c8cf6', '#6280ec', '#485487'], // stratosphere
+];
+
+const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+
+const FRAG = `precision mediump float;
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_alt;
+uniform float u_dark;
+uniform vec3 u_c[12];
+
+vec3 stage(vec3 top, vec3 mid, vec3 bot, float y) {
+  return y > 0.5 ? mix(mid, top, (y - 0.5) * 2.0) : mix(bot, mid, y * 2.0);
+}
+
+vec3 sky(float y) {
+  vec3 s0 = stage(u_c[0], u_c[1], u_c[2], y);
+  vec3 s1 = stage(u_c[3], u_c[4], u_c[5], y);
+  vec3 s2 = stage(u_c[6], u_c[7], u_c[8], y);
+  vec3 s3 = stage(u_c[9], u_c[10], u_c[11], y);
+  float a = clamp(u_alt, 0.0, 1.0) * 3.0;
+  vec3 c = mix(s0, s1, smoothstep(0.0, 1.0, clamp(a, 0.0, 1.0)));
+  c = mix(c, s2, smoothstep(0.0, 1.0, clamp(a - 1.0, 0.0, 1.0)));
+  return mix(c, s3, smoothstep(0.0, 1.0, clamp(a - 2.0, 0.0, 1.0)));
+}
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+float orb(vec2 uv, vec2 c, float r) {
+  float d = length((uv - c) * vec2(u_res.x / u_res.y, 1.0));
+  return exp(-d * d / (r * r));
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float t = u_time * 0.05;
+  vec3 col = sky(uv.y);
+
+  // Slow light: a low sun that fades as you climb, and two pale glows that drift.
+  float sun = orb(uv, vec2(0.72 + 0.03 * sin(t), 0.22 + 0.04 * cos(t * 0.7)), 0.28) * (1.0 - smoothstep(0.0, 0.45, u_alt));
+  col += vec3(1.0, 0.86, 0.72) * sun * 0.35;
+  col += vec3(1.0) * orb(uv, vec2(0.2 + 0.08 * sin(t * 0.8), 0.7 + 0.05 * cos(t)), 0.35) * 0.16;
+  col += vec3(0.85, 0.9, 1.0) * orb(uv, vec2(0.8 + 0.06 * cos(t * 0.6), 0.85), 0.3) * 0.12;
+
+  // Light mode is washed toward white so text stays readable. Dark mode is the same sky at night.
+  col = mix(col, vec3(1.0), 0.42 * (1.0 - u_dark));
+  vec3 night = mix(col * 0.22, vec3(0.03, 0.05, 0.12), 0.45);
+  col = mix(col, night, u_dark);
+
+  col += (hash(gl_FragCoord.xy + floor(u_time * 24.0)) - 0.5) * (0.05 + 0.02 * u_dark);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+function hexToRgb(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+
+function progress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+}
+
 export function Backdrop() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const ridgesRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ridges = ridgesRef.current;
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return; // the CSS gradient underneath stays as the fallback
+
+    const compile = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    gl.uniform3fv(gl.getUniformLocation(prog, 'u_c'), new Float32Array(STAGES.flat().flatMap(hexToRgb)));
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uAlt = gl.getUniformLocation(prog, 'u_alt');
+    const uDark = gl.getUniformLocation(prog, 'u_dark');
+
+    // Half resolution is plenty for soft gradients and keeps the GPU cost tiny.
+    const resize = () => {
+      const scale = Math.min(window.devicePixelRatio, 2) * 0.5;
+      canvas.width = Math.round(window.innerWidth * scale);
+      canvas.height = Math.round(window.innerHeight * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+    };
+    resize();
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let alt = progress();
+    let shown = alt;
+    let frame = 0;
+    let last = 0;
+    const start = performance.now();
+
+    const draw = (now: number) => {
+      shown += (alt - shown) * 0.08;
+      const dark = document.documentElement.classList.contains('dark') ? 1 : 0;
+      gl.uniform1f(uTime, reduce ? 0 : (now - start) / 1000);
+      gl.uniform1f(uAlt, shown);
+      gl.uniform1f(uDark, dark);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (ridges) {
+        ridges.style.transform = `translateY(${shown * 45}%)`;
+        ridges.style.opacity = String(1 - shown * 0.9);
+      }
+    };
+
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      if (now - last < 33) return; // about 30 fps
+      last = now;
+      draw(now);
+    };
+
+    const onScroll = () => {
+      alt = progress();
+      if (reduce) {
+        shown = alt;
+        draw(performance.now());
+      }
+    };
+    const onVisibility = () => {
+      cancelAnimationFrame(frame);
+      if (!document.hidden && !reduce) frame = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', onVisibility);
+    const themeWatch = new MutationObserver(() => draw(performance.now()));
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    canvas.style.opacity = '1';
+    if (reduce) draw(performance.now());
+    else frame = requestAnimationFrame(loop);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibility);
+      themeWatch.disconnect();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+  }, []);
+
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div
         className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--bg) 85%)' }}
+        style={{ background: 'linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%)' }}
       />
-      <div
-        className="absolute -left-[10%] top-[8%] h-[55vh] w-[60vw] rounded-full opacity-40 blur-[90px]"
-        style={{ background: 'radial-gradient(closest-side, var(--glow-a), transparent)' }}
-      />
-      <div
-        className="absolute right-[-12%] top-[30%] h-[50vh] w-[55vw] rounded-full opacity-30 blur-[100px]"
-        style={{ background: 'radial-gradient(closest-side, var(--glow-b), transparent)' }}
-      />
-      <div
-        className="absolute bottom-[10%] left-[30%] h-[35vh] w-[40vw] rounded-full opacity-25 blur-[110px]"
-        style={{ background: 'radial-gradient(closest-side, var(--glow-c), transparent)' }}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700"
       />
       <svg
-        className="absolute inset-x-0 bottom-0 h-[38vh] w-full"
+        ref={ridgesRef}
+        className="absolute inset-x-0 bottom-0 h-[38vh] w-full will-change-transform"
         viewBox="0 0 1440 320"
         preserveAspectRatio="xMidYMax slice"
       >
@@ -30,7 +204,7 @@ export function Backdrop() {
           </filter>
           <linearGradient id="ridge-fade" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="white" stopOpacity="1" />
-            <stop offset="1" stopColor="white" stopOpacity="0.2" />
+            <stop offset="1" stopColor="white" stopOpacity="0.25" />
           </linearGradient>
           <mask id="ridge-mask">
             <rect width="1440" height="320" fill="url(#ridge-fade)" />
