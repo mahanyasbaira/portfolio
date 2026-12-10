@@ -96,14 +96,14 @@ export const projects: Project[] = [
     name: 'AgriVerse VR',
     dates: 'Nov 2025',
     summary: 'VR world where you manage crops through a drought.',
-    bullets: ['Built in Unity for Meta Quest with a team of three. Won 1st place at the CSU VR Challenge.'],
+    bullets: ['Built in Unity for Meta Quest with a team of three. Won 1st place at the Systems Engineering Innovative Competition on Virtual Reality.'],
     stack: ['Unity', 'C#', 'Meta Quest'],
     link: { href: 'https://www.engr.colostate.edu/se/2025-vr-challenge/', label: 'Winners page' },
     image: { src: '/images/vr-check.png', alt: 'The AgriVerse VR team holding the 1st place check.' },
-    award: '1st place, CSU VR Challenge 2025',
+    award: '1st place, Systems Engineering Innovative Competition on Virtual Reality',
     details: [
       'AgriVerse VR puts you on a farm during a drought and has you manage your crops through it.',
-      'A team of three of us built it in Unity for the Meta Quest headset. It won 1st place at the 2025 VR Challenge run by Systems Engineering at CSU.',
+      'A team of three of us built it in Unity for the Meta Quest headset. It won 1st place at the Systems Engineering Innovative Competition on Virtual Reality at CSU in 2025.',
     ],
   },
 ];

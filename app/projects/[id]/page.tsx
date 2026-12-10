@@ -39,12 +39,9 @@ export default async function ProjectPage({ params }: Props) {
     ...(p.repo ? { codeRepository: p.repo } : {}),
   };
   return (
-    <div className="container-page pb-16 pt-28 md:pt-32">
+    <div className="container-page pb-16 pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Link href="/projects" className="link">
-        All projects
-      </Link>
-      <p className="comment mt-8 text-sm font-semibold">A project by {profile.name}</p>
+      <p className="comment text-sm font-semibold">A project by {profile.name}</p>
       <h1 className="mt-1 text-4xl font-bold text-green md:text-5xl">{p.name}</h1>
       <p className="mt-2 tabular-nums text-muted">{p.dates}</p>
       {p.award ? <p className="mt-1 font-semibold text-green">{p.award}</p> : null}

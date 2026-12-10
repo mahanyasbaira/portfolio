@@ -7,6 +7,8 @@ import { Footer } from '@/components/footer';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { CommandMenu } from '@/components/command-menu';
 import { Backdrop } from '@/components/backdrop';
+import { BackButton } from '@/components/back-button';
+import { ScrollMotion } from '@/components/scroll-motion';
 import { profile } from '@/content/profile';
 
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
@@ -39,7 +41,7 @@ const personJsonLd = {
         profile.links.devpost,
       ],
       knowsAbout: ['Python', 'Java', 'TypeScript', 'Linux', 'AWS', 'Machine Learning', 'PyTorch', 'Next.js', 'Ansible', 'Cybersecurity'],
-      award: ['1st place, Hack4Health 2026', '2nd place, CSU Spring 2026 Hackathon', '1st place, CSU VR Challenge 2025'],
+      award: ['1st place, Hack4Health 2026', '2nd place, NASA USDA AWS Hackathon', '1st place, Systems Engineering Innovative Competition on Virtual Reality'],
       subjectOf: [
         { '@type': 'NewsArticle', headline: 'CSU System IT dept. staff, interns guard against student scams', url: 'https://collegian.com/articles/featured/2025/09/category-news-csu-system-it-dept-staff-interns-guard-against-student-scams/' },
         { '@type': 'NewsArticle', headline: 'Hackathon connects CSU students with industry leaders through real-world challenges', url: 'https://source.colostate.edu/hackathon-connects-csu-students-with-industry-leaders-through-real-world-challenges/' },
@@ -81,8 +83,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SmoothScroll>
             <Backdrop />
             <Nav />
-            <main id="top">{children}</main>
+            <main id="top">
+              <BackButton />
+              {children}
+            </main>
             <Footer />
+            <ScrollMotion />
             <CommandMenu />
           </SmoothScroll>
         </ThemeProvider>

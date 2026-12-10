@@ -18,25 +18,55 @@ function Parrot({ flying, talking }: { flying: boolean; talking: boolean }) {
       height={SIZE}
       className={cn('parrot', flying && 'parrot-flying', talking && 'parrot-talking')}
     >
+      <defs>
+        <radialGradient id="conure-body" cx="40%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#ffe266" />
+          <stop offset="60%" stopColor="#fcc419" />
+          <stop offset="100%" stopColor="#e89a0c" />
+        </radialGradient>
+        <radialGradient id="conure-head" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stopColor="#ffe680" />
+          <stop offset="70%" stopColor="#ffc72c" />
+          <stop offset="100%" stopColor="#f29a1d" />
+        </radialGradient>
+        <linearGradient id="conure-wing" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stopColor="#f6cf2f" />
+          <stop offset="35%" stopColor="#a9c43a" />
+          <stop offset="75%" stopColor="#5f9a32" />
+          <stop offset="100%" stopColor="#2f6b3a" />
+        </linearGradient>
+        <linearGradient id="conure-tail" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#c9c23a" />
+          <stop offset="55%" stopColor="#6c9d36" />
+          <stop offset="100%" stopColor="#2f5f78" />
+        </linearGradient>
+      </defs>
       <g className="parrot-wing parrot-wing-far">
-        <path d="M60 50 C44 40 28 46 22 64 C36 64 52 62 63 56 Z" fill="#163fb3" />
+        <path d="M60 50 C44 40 28 46 22 64 C36 64 52 62 63 56 Z" fill="#4e8a2e" />
       </g>
-      <path d="M46 74 L12 112 L22 115 L54 80 Z" fill="#1c4fe0" />
-      <path d="M50 76 L22 116 L30 117 L57 82 Z" fill="#f5b83d" />
-      <ellipse cx="58" cy="62" rx="20" ry="27" transform="rotate(-25 58 62)" fill="#2f6bff" />
-      <ellipse cx="65" cy="70" rx="11" ry="18" transform="rotate(-25 65 70)" fill="#f5b83d" />
-      <circle cx="74" cy="34" r="15" fill="#2f6bff" />
-      <ellipse cx="80" cy="37" rx="8" ry="7" fill="#f4f6fb" />
-      <circle cx="80" cy="33" r="2.6" fill="#19191d" />
-      <circle cx="80.8" cy="32.2" r="0.8" fill="#fff" />
-      <path d="M86 31 C99 29 101 41 94 45 C91 41 88 38 84 37 Z" fill="#2b2b30" />
-      <path className="parrot-jaw" d="M85 39 C90 40 93 43 92 47 C89 47 86 44 84 41 Z" fill="#3a3a42" />
+      <path d="M46 74 L12 112 L22 115 L54 80 Z" fill="url(#conure-tail)" />
+      <path d="M50 76 L22 116 L30 117 L57 82 Z" fill="#8fb43a" />
+      <ellipse cx="58" cy="62" rx="20" ry="27" transform="rotate(-25 58 62)" fill="url(#conure-body)" />
+      <ellipse cx="65" cy="70" rx="11" ry="18" transform="rotate(-25 65 70)" fill="#ffb347" opacity="0.75" />
+      <g className="parrot-head">
+        <circle cx="74" cy="34" r="15" fill="url(#conure-head)" />
+        <ellipse cx="82" cy="40" rx="7" ry="5" fill="#ff8a3d" opacity="0.55" />
+        <circle cx="80" cy="33" r="5" fill="#f1ece0" />
+        <g className="parrot-pupil">
+          <circle cx="80" cy="33" r="2.6" fill="#19191d" />
+          <circle cx="80.8" cy="32.2" r="0.8" fill="#fff" />
+        </g>
+        <path d="M86 31 C99 29 101 41 94 45 C91 41 88 38 84 37 Z" fill="#2f2f34" />
+        <path d="M88 31.5 C93 31 96 33 97 36" stroke="#5a5a62" strokeWidth="1" fill="none" strokeLinecap="round" />
+        <path className="parrot-jaw" d="M85 39 C90 40 93 43 92 47 C89 47 86 44 84 41 Z" fill="#3d3d44" />
+      </g>
       <g className="parrot-wing parrot-wing-near">
-        <path d="M60 48 C40 45 26 62 28 86 C44 80 57 69 63 56 Z" fill="#1c4fe0" />
-        <path d="M54 54 C42 58 35 68 33 79" stroke="#5b93ff" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <path d="M58 58 C49 63 43 70 40 78" stroke="#5b93ff" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <path d="M60 48 C40 45 26 62 28 86 C44 80 57 69 63 56 Z" fill="url(#conure-wing)" />
+        <path d="M54 54 C42 58 35 68 33 79" stroke="#2f6b3a" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.7" />
+        <path d="M58 58 C49 63 43 70 40 78" stroke="#2f6b3a" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.6" />
+        <path d="M60 50 C52 51 46 55 43 60" stroke="#ffe066" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.8" />
       </g>
-      <path d="M62 88 L60 96 M68 86 L68 95" stroke="#55607a" strokeWidth="3" strokeLinecap="round" className="parrot-feet" />
+      <path d="M62 88 L60 96 M68 86 L68 95" stroke="#7d7f86" strokeWidth="3" strokeLinecap="round" className="parrot-feet" />
     </svg>
   );
 }
@@ -142,6 +172,46 @@ export function ParrotGuide({ lines, active }: { lines: GuideLine[]; active: num
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, []);
+
+  // Like a character that keeps an eye on you: while perched, the head turns toward the cursor,
+  // the eye follows it, and the bird swaps sides when the cursor moves well past it.
+  useEffect(() => {
+    if (!mounted || hidden || flying) return;
+    if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+    const bird = birdRef.current;
+    const head = bird?.querySelector<SVGGElement>('.parrot-head');
+    const pupil = bird?.querySelector<SVGGElement>('.parrot-pupil');
+    if (!bird || !head || !pupil) return;
+    let raf = 0;
+    let target = { x: 0, y: 0 };
+    let cur = { x: 0, y: 0 };
+    let left = facingLeft;
+    const onMove = (e: PointerEvent) => {
+      const r = bird.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width * 0.6);
+      const dy = e.clientY - (r.top + r.height * 0.3);
+      if (!left && dx < -90) setFacingLeft((left = true));
+      else if (left && dx > 90) setFacingLeft((left = false));
+      const local = left ? -dx : dx;
+      const angle = Math.atan2(dy, Math.max(Math.abs(local), 40)) * (180 / Math.PI);
+      target = { x: Math.max(-28, Math.min(28, angle)), y: Math.max(-1, Math.min(1, local / 300)) };
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const tick = () => {
+      cur = { x: cur.x + (target.x - cur.x) * 0.15, y: cur.y + (target.y - cur.y) * 0.15 };
+      head.style.transform = `rotate(${cur.x}deg)`;
+      pupil.style.transform = `translate(${cur.y * 1.6}px, ${(cur.x / 28) * 1.6}px)`;
+      raf = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.05 ? requestAnimationFrame(tick) : 0;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf);
+      head.style.transform = '';
+      pupil.style.transform = '';
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, hidden, flying, perch]);
 
   // Wait for the snap scroll to settle, then pick a perch for the new panel and fly to it.
   useEffect(() => {

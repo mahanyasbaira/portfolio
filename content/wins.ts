@@ -22,7 +22,7 @@ export const wins: Win[] = [
   {
     id: 'csu-hackathon',
     place: '2nd place',
-    event: 'CSU Spring 2026 Hackathon',
+    event: 'NASA USDA AWS Hackathon',
     date: 'Apr 2026',
     description:
       'Agricultural risk track sponsored by NASA, USDA, AWS, Databricks and Esri. Our team of four, with Vishnu Peesapati, built a ranking pipeline over 1,200+ cargo routes from USDA APHIS data that hit 90% precision in the top 10.',
@@ -35,7 +35,7 @@ export const wins: Win[] = [
   {
     id: 'agriverse-vr',
     place: '1st place',
-    event: 'CSU VR Challenge 2025',
+    event: 'Systems Engineering Innovative Competition on Virtual Reality',
     date: 'Nov 2025',
     description: 'Built AgriVerse VR in Unity for Meta Quest with a team of three.',
     image: { src: '/images/vr-check.png', alt: 'The AgriVerse VR team holding the 1st place check.' },

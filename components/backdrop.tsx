@@ -24,6 +24,7 @@ uniform float u_alt;
 uniform float u_dark;
 uniform vec3 u_c[12];
 uniform float u_cell;
+uniform float u_pan;
 
 vec3 stage(vec3 top, vec3 mid, vec3 bot, float y) {
   return y > 0.5 ? mix(mid, top, (y - 0.5) * 2.0) : mix(bot, mid, y * 2.0);
@@ -86,17 +87,19 @@ void main() {
   vec2 g = rot * gl_FragCoord.xy / u_cell;
   vec2 id = floor(g) + 0.5;
   vec2 center = (transpose_rot(id, ang) * u_cell) / u_res.y;
-  float n = smoothstep(0.25, 0.75, flow(center * 2.2, t * 2.0));
-  float r = mix(0.06, 0.48, n);
+  float n = smoothstep(0.28, 0.72, flow(center * 2.4 + vec2(0.0, u_pan), t * 2.4));
+  float r = mix(0.03, 0.56, n);
   float edge = 1.2 / u_cell;
   float dotMask = 1.0 - smoothstep(r - edge, r + edge, length(fract(g) - 0.5));
 
   // Light mode: deeper-tinted ink dots on pale sky paper. Dark mode: the dots glow on a night sky.
   vec3 paper = mix(col, vec3(1.0), 0.5);
-  vec3 ink = mix(col * 0.9, col, 0.4);
+  vec3 ink = col * 0.86;
   vec3 lightCol = mix(paper, ink, dotMask * 0.6);
-  vec3 night = mix(col * 0.18, vec3(0.03, 0.05, 0.12), 0.5);
-  vec3 darkCol = mix(night, col * 0.55 + 0.03, dotMask * 0.75);
+  vec3 night = vec3(0.02, 0.03, 0.08);
+  vec3 glow = mix(vec3(0.1, 0.25, 0.75), vec3(0.5, 0.78, 1.0), n);
+  glow = mix(glow, col, 0.2) * mix(0.45, 0.8, n);
+  vec3 darkCol = mix(night, glow, dotMask);
   col = mix(lightCol, darkCol, u_dark);
 
   col += (hash(gl_FragCoord.xy + floor(u_time * 24.0)) - 0.5) * 0.035;
@@ -150,6 +153,7 @@ export function Backdrop() {
     const uAlt = gl.getUniformLocation(prog, 'u_alt');
     const uDark = gl.getUniformLocation(prog, 'u_dark');
     const uCell = gl.getUniformLocation(prog, 'u_cell');
+    const uPan = gl.getUniformLocation(prog, 'u_pan');
 
     // Half resolution is plenty for soft gradients and keeps the GPU cost tiny.
     const resize = () => {
@@ -167,12 +171,21 @@ export function Backdrop() {
     let shown = alt;
     let frame = 0;
     let last = 0;
-    const start = performance.now();
+    // Scrolling stirs the flow: the clock runs faster while the page moves, and the field pans with it.
+    let flowTime = 0;
+    let lastY = window.scrollY;
+    let stir = 0;
 
     const draw = (now: number) => {
       shown += (alt - shown) * 0.08;
       const dark = document.documentElement.classList.contains('dark') ? 1 : 0;
-      gl.uniform1f(uTime, reduce ? 0 : (now - start) / 1000);
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      const y = window.scrollY;
+      stir = Math.min(6, stir * 0.9 + Math.abs(y - lastY) / 120);
+      lastY = y;
+      flowTime += dt * (1 + stir);
+      gl.uniform1f(uTime, reduce ? 0 : flowTime);
+      gl.uniform1f(uPan, y / window.innerHeight * 0.35);
       gl.uniform1f(uAlt, shown);
       gl.uniform1f(uDark, dark);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -185,8 +198,8 @@ export function Backdrop() {
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       if (now - last < 33) return; // about 30 fps
-      last = now;
       draw(now);
+      last = now;
     };
 
     const onScroll = () => {

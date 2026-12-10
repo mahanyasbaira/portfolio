@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-16">
+    <div>
       <h1 className="sr-only">About {profile.name}</h1>
       <WinsSection />
       <SkillsSection />
