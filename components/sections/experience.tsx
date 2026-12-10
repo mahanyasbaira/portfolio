@@ -21,9 +21,12 @@ export function ExperienceSection() {
                 <Image
                   src={e.logo}
                   alt=""
-                  width={48}
+                  width={e.logoWide ? 96 : 48}
                   height={48}
-                  className="h-12 w-12 shrink-0 rounded-lg border border-line object-contain"
+                  className={cn(
+                    'h-12 shrink-0 rounded-lg border border-line object-contain',
+                    e.logoWide ? 'w-24 bg-white p-1' : 'w-12',
+                  )}
                 />
                 <div>
                   <h3 className="text-lg font-bold md:text-xl">{e.org}</h3>

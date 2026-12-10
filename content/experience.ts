@@ -7,6 +7,7 @@ export type Experience = {
   bullets: string[];
   stack: string[];
   logo: string;
+  logoWide?: boolean;
   color: 'purple' | 'green' | 'amber' | 'pink';
 };
 
@@ -37,7 +38,8 @@ export const experiences: Experience[] = [
       'Rewrote Bash scripts as tested Python packages covering 5,000+ endpoints, so reports run 2.4x faster.',
       'Wrote runbooks and technical docs with the security analysts.',
     ],
-    logo: '/images/logos/division-of-it.png',
+    logo: '/images/logos/csu-system.png',
+    logoWide: true,
     color: 'green',
     stack: ['Python', 'Flask', 'SQL', 'Nessus', 'Tenable.sc', 'Bash'],
   },
