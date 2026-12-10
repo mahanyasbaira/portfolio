@@ -7,12 +7,12 @@ export function HeroSection() {
     <section className="pb-12 pt-28 md:pt-36">
       <div className="container-page grid items-center gap-10 md:grid-cols-[300px_1fr] md:gap-16">
         <Image
-          src="/images/mahanyas.webp"
+          src="/images/mahanyas-cutout.webp"
           alt="Mahanyas Baira"
           width={300}
-          height={375}
+          height={485}
           priority
-          className="mx-auto aspect-[4/5] h-auto w-48 rounded-[28px] border border-line object-cover md:w-[300px]"
+          className="mx-auto h-auto w-44 object-contain md:w-[300px]"
         />
         <div className="text-center">
           <p className="comment text-sm font-semibold">Hello, I&apos;m</p>
