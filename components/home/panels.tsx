@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import Snap from 'lenis/snap';
 import { useLenis } from '@/components/smooth-scroll';
 import { cn } from '@/lib/utils';
 import type { GuideLine } from '@/content/guide';
@@ -12,7 +11,7 @@ export type PanelDef = { id: string; label: string; content: ReactNode };
 const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 // Full-screen panels. On a wheel or trackpad, one gesture glides to exactly the next panel.
-// Snapping stays off when a panel is taller than the screen, so nothing gets skipped.
+// Stepping stays off when a panel is taller than the screen, so nothing gets skipped.
 export function Panels({ panels, guide }: { panels: PanelDef[]; guide?: GuideLine[] }) {
   const lenis = useLenis();
   const refs = useRef<(HTMLElement | null)[]>([]);
@@ -35,39 +34,90 @@ export function Panels({ panels, guide }: { panels: PanelDef[]; guide?: GuideLin
     return () => observer.disconnect();
   }, []);
 
+  // One wheel gesture moves exactly one stop. Trackpads keep firing small "inertia" events for a
+  // second after a flick, so those are swallowed until the glide ends and the wheel goes quiet.
   useEffect(() => {
     if (!lenis) return;
-    let snap: Snap | null = null;
+    let moving = false;
+    let lastWheel = 0;
+    let lastAbs = 0;
+    let release = 0;
+    let goal = 0;
 
-    const setup = () => {
-      snap?.destroy();
-      snap = null;
-      const fits = refs.current.every((el) => el && el.offsetHeight <= window.innerHeight + 2);
-      if (!fits || !window.matchMedia('(min-width: 768px)').matches) return;
-      snap = new Snap(lenis, {
-        type: 'lock',
-        duration: 1,
-        easing: easeOutExpo,
-        debounce: 60,
-        // The default only snaps when already halfway there, which makes small flicks feel dead.
-        distanceThreshold: '100%',
+    const stops = () => {
+      const tops = refs.current.filter(Boolean).map((el) => (el as HTMLElement).offsetTop);
+      return [...tops, document.documentElement.scrollHeight - window.innerHeight];
+    };
+    // Checked on every event, so late-loading images or a resized window never leave it stale.
+    const enabled = () =>
+      window.matchMedia('(min-width: 768px)').matches &&
+      refs.current.every((el) => el && el.offsetHeight <= window.innerHeight + 2);
+    const step = (dir: 1 | -1) => {
+      const list = stops();
+      const y = window.scrollY;
+      // Step from the nearest stop, so a glide that has not quite settled still counts as arrived.
+      let here = 0;
+      list.forEach((s, i) => {
+        if (Math.abs(s - y) < Math.abs(list[here] - y)) here = i;
       });
-      snap.addElements(refs.current.filter(Boolean) as HTMLElement[], { align: ['start'] });
-      // The footer sits under the last panel, so give it a stop of its own.
-      snap.add(document.documentElement.scrollHeight - window.innerHeight);
+      const target = list[here + dir];
+      if (target === undefined || Math.abs(target - y) < 2) return false;
+      moving = true;
+      goal = target;
+      window.clearTimeout(release);
+      release = window.setTimeout(() => {
+        moving = false;
+      }, 1100);
+      lenis.scrollTo(target, {
+        duration: 0.9,
+        easing: easeOutExpo,
+        force: true,
+        onComplete: () => {
+          moving = false;
+        },
+      });
+      return true;
     };
 
-    setup();
-    let timer = 0;
-    const onResize = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(setup, 200);
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (!enabled()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const now = performance.now();
+      const abs = Math.abs(e.deltaY);
+      const quiet = now - lastWheel > 160;
+      // A fresh swipe during leftover inertia shows up as a sudden jump in speed.
+      const fresh = quiet || abs > lastAbs * 1.6 + 6;
+      lastWheel = now;
+      lastAbs = abs;
+      // A new swipe counts once the last glide is nearly home, so quick swipes never feel ignored.
+      const busy = moving && Math.abs(goal - window.scrollY) > window.innerHeight * 0.2;
+      if (busy || !fresh || abs < 2) return;
+      step(e.deltaY > 0 ? 1 : -1);
     };
-    window.addEventListener('resize', onResize);
+    const onKey = (e: KeyboardEvent) => {
+      if (!enabled() || (moving && Math.abs(goal - window.scrollY) > window.innerHeight * 0.2)) return;
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable) return;
+      const down = ['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.shiftKey;
+      const up = ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+      if ((down && step(1)) || (up && step(-1))) e.preventDefault();
+    };
+
+    // Lenis also hears every wheel event and would nudge the page by the raw delta, cutting a glide
+    // short. While stepping is on, the stepper owns the wheel and Lenis only runs the glides.
+    const previous = lenis.options.virtualScroll;
+    lenis.options.virtualScroll = (data) =>
+      data.event.type === 'wheel' && enabled() ? false : (previous?.(data) ?? true);
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('resize', onResize);
-      window.clearTimeout(timer);
-      snap?.destroy();
+      lenis.options.virtualScroll = previous;
+      window.removeEventListener('wheel', onWheel, { capture: true });
+      window.removeEventListener('keydown', onKey);
+      window.clearTimeout(release);
     };
   }, [lenis]);
 

@@ -12,7 +12,7 @@
     --bg-alt: #f3f5fa;
     --raised: #e5e9f2;
     --fg: #19191d;
-    --muted: #556079;
+    --muted: #3e4860;
     --border: #d3d9e9;
     --green: #2f6bff;
     --green-strong: #1c4fe0;
@@ -37,7 +37,7 @@
     --bg-alt: #141c30;
     --raised: #1c2540;
     --fg: #e7eaf2;
-    --muted: #9aa6bf;
+    --muted: #b0bad0;
     --border: #263049;
     --green: #6b9bff;
     --green-strong: #4a7dff;
@@ -73,6 +73,23 @@
 
   html {
     background-color: var(--sky-mid);
+  }
+
+  /* Text that sits straight on the moving halftone gets a soft halo in the page colour, so it
+     stays readable whether a bright or dark patch of dots drifts behind it. */
+  main {
+    text-shadow: 0 0 1px var(--bg), 0 0 6px color-mix(in srgb, var(--bg) 70%, transparent);
+  }
+  .dark main {
+    text-shadow: 0 0 1px var(--bg), 0 0 6px var(--bg), 0 0 14px var(--bg), 0 0 28px var(--bg);
+  }
+  main .card,
+  main .btn,
+  main figure,
+  .dark main .card,
+  .dark main .btn,
+  .dark main figure {
+    text-shadow: none;
   }
 
   body {
@@ -206,7 +223,8 @@
   .card {
     border: 1px solid var(--border);
     border-radius: 20px;
-    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    background-color: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(6px);
     box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.08);
   }
 
@@ -531,4 +549,31 @@
     opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
     translate 300ms ease-out,
     filter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The back button floats over content once the page scrolls, so it needs its own surface. */
+.back-button {
+  background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px -10px rgb(16 24 40 / 0.35);
+}
+
+/* The item a link pointed at gets a short ring when the page lands on it. */
+.is-target {
+  animation: target-ring 3s ease-out;
+}
+@keyframes target-ring {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px var(--green), 0 12px 32px -12px var(--green);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-target {
+    animation: none;
+    outline: 3px solid var(--green);
+  }
 }

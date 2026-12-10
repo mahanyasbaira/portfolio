@@ -4,16 +4,18 @@ import { cn } from '@/lib/utils';
 
 // Card dressed as a browser window: traffic-light dots and a fake address bar.
 export function BrowserCard({
+  id,
   url,
   color,
   children,
 }: {
+  id?: string;
   url: string;
   color: keyof typeof accentBorder;
   children: ReactNode;
 }) {
   return (
-    <article className={cn('card flex flex-col overflow-hidden border-t-4', accentBorder[color])}>
+    <article id={id} className={cn('card scroll-mt-36 flex flex-col overflow-hidden border-t-4', accentBorder[color])}>
       <div className="flex items-center gap-2 bg-bg-alt px-4 py-2" aria-hidden>
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />

@@ -1,17 +1,17 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { Panels, type PanelDef } from '@/components/home/panels';
-import { HeroSection } from '@/components/sections/hero';
-import { accentBorder } from '@/components/section';
-import { experiences } from '@/content/experience';
-import { projects } from '@/content/projects';
-import { wins } from '@/content/wins';
-import { profile } from '@/content/profile';
-import { guide } from '@/content/guide';
-import { cn } from '@/lib/utils';
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Panels, type PanelDef } from "@/components/home/panels";
+import { HeroSection } from "@/components/sections/hero";
+import { accentBorder } from "@/components/section";
+import { experiences } from "@/content/experience";
+import { projects } from "@/content/projects";
+import { wins } from "@/content/wins";
+import { profile } from "@/content/profile";
+import { guide } from "@/content/guide";
+import { cn } from "@/lib/utils";
 
-const colors = ['purple', 'green', 'amber', 'pink'] as const;
+const colors = ["purple", "green", "amber", "pink"] as const;
 
 // Same centered "// comment" header the full pages use, sized for a single screen.
 function PanelHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
@@ -38,17 +38,32 @@ const experience = (
     <PanelHeader eyebrow="Check out my" title="Experience" />
     <ul className="grid gap-4 md:grid-cols-3">
       {experiences.map((e) => (
-        <li key={e.id} className={cn('card flex flex-col border-t-4 p-5', accentBorder[e.color])}>
-          <Image
-            src={e.logo}
-            alt=""
-            width={e.logoWide ? 96 : 48}
-            height={48}
-            className={cn('h-12 rounded-lg object-contain', e.logoWide ? 'w-24 bg-white p-1' : 'w-12')}
-          />
-          <h3 className="mt-4 font-bold">{e.role}</h3>
-          <p className="text-sm text-muted">{e.org}</p>
-          <p className="mt-auto pt-3 text-sm tabular-nums text-muted">{e.dates}</p>
+        <li key={e.id}>
+          <Link
+            href={`/experience#${e.id}`}
+            className={cn(
+              "card group flex h-full flex-col border-t-4 p-5 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.99]",
+              accentBorder[e.color],
+            )}
+          >
+            <Image
+              src={e.logo}
+              alt=""
+              width={e.logoWide ? 96 : 48}
+              height={48}
+              className={cn(
+                "h-12 rounded-lg object-contain",
+                e.logoWide ? "w-24 bg-white p-1" : "w-12",
+              )}
+            />
+            <h3 className="mt-4 font-bold transition-colors duration-150 group-hover:text-green">
+              {e.role}
+            </h3>
+            <p className="text-sm text-muted">{e.org}</p>
+            <p className="mt-auto pt-3 text-sm tabular-nums text-muted">
+              {e.dates}
+            </p>
+          </Link>
         </li>
       ))}
     </ul>
@@ -65,16 +80,22 @@ const work = (
           <Link
             href={`/projects/${p.id}`}
             className={cn(
-              'card group flex h-full flex-col border-t-4 p-5 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.99]',
+              "card group flex h-full flex-col border-t-4 p-5 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.99]",
               accentBorder[colors[i % colors.length]],
             )}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-bold transition-colors duration-150 group-hover:text-green">{p.name}</h3>
+              <h3 className="font-bold transition-colors duration-150 group-hover:text-green">
+                {p.name}
+              </h3>
               <span className="text-sm tabular-nums text-muted">{p.dates}</span>
             </div>
-            {p.award ? <p className="mt-1 text-sm font-semibold text-green">{p.award}</p> : null}
-            {p.event ? <p className="mt-1 text-sm text-muted">{p.event}</p> : null}
+            {p.award ? (
+              <p className="mt-1 text-sm font-semibold text-green">{p.award}</p>
+            ) : null}
+            {p.event ? (
+              <p className="mt-1 text-sm text-muted">{p.event}</p>
+            ) : null}
             <p className="mt-2 text-sm text-muted">{p.summary}</p>
           </Link>
         </li>
@@ -92,7 +113,8 @@ const contact = (
         {profile.availability}
       </p>
       <p className="mt-4 text-muted">
-        I&apos;m in Fort Collins, CO, and expect to graduate in May 2028. You can reach me on LinkedIn or by email.
+        I&apos;m in Fort Collins, CO, and expect to graduate in May 2028. You
+        can reach me on LinkedIn or by email.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-4">
         <Link href="/contact" className="btn btn-primary">
@@ -103,21 +125,31 @@ const contact = (
         </a>
       </div>
     </div>
-    <ul className="mt-10 grid gap-4 sm:grid-cols-3" aria-label="Hackathon results">
+    <ul
+      className="mt-10 grid gap-4 sm:grid-cols-3"
+      aria-label="Hackathon results"
+    >
       {wins.map((w) => (
-        <li key={w.id} className="card flex items-center gap-3 p-3">
-          <Image
-            src={w.image.src}
-            alt={w.image.alt}
-            width={64}
-            height={64}
-            className="h-14 w-14 shrink-0 rounded-lg object-cover"
-          />
-          <p className="text-sm">
-            <span className="font-semibold text-green">{w.place}</span>
-            <br />
-            {w.event}
-          </p>
+        <li key={w.id}>
+          <Link
+            href={`/about#${w.id}`}
+            className="card group flex h-full items-center gap-3 p-3 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.99]"
+          >
+            <Image
+              src={w.image.src}
+              alt={w.image.alt}
+              width={64}
+              height={64}
+              className="h-14 w-14 shrink-0 rounded-lg object-cover"
+            />
+            <p className="text-sm">
+              <span className="font-semibold text-green">{w.place}</span>
+              <br />
+              <span className="transition-colors duration-150 group-hover:text-green">
+                {w.event}
+              </span>
+            </p>
+          </Link>
         </li>
       ))}
     </ul>
@@ -125,25 +157,33 @@ const contact = (
 );
 
 const panels: PanelDef[] = [
-  { id: 'intro', label: 'Intro', content: <HeroSection /> },
-  { id: 'experience', label: 'Experience', content: experience },
-  { id: 'projects', label: 'Projects', content: work },
-  { id: 'contact', label: 'Contact', content: contact },
+  { id: "intro", label: "Intro", content: <HeroSection /> },
+  { id: "experience", label: "Experience", content: experience },
+  { id: "projects", label: "Projects", content: work },
+  { id: "contact", label: "Contact", content: contact },
 ];
 
 // Tells Google this page is the profile of the person described in the site-wide Person data.
 const profilePageJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
   url: profile.siteUrl,
   name: profile.name,
-  mainEntity: { '@type': 'Person', '@id': `${profile.siteUrl}/#person`, name: profile.name, url: profile.siteUrl },
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${profile.siteUrl}/#person`,
+    name: profile.name,
+    url: profile.siteUrl,
+  },
 };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+      />
       <Panels panels={panels} guide={guide} />
     </>
   );

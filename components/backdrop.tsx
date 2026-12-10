@@ -98,7 +98,7 @@ void main() {
   vec3 lightCol = mix(paper, ink, dotMask * 0.6);
   vec3 night = vec3(0.02, 0.03, 0.08);
   vec3 glow = mix(vec3(0.1, 0.25, 0.75), vec3(0.5, 0.78, 1.0), n);
-  glow = mix(glow, col, 0.2) * mix(0.45, 0.8, n);
+  glow = mix(glow, col, 0.2) * mix(0.3, 0.55, n);
   vec3 darkCol = mix(night, glow, dotMask);
   col = mix(lightCol, darkCol, u_dark);
 

@@ -16,7 +16,7 @@ export function ExperienceSection({ as = 'h2' }: { as?: 'h1' | 'h2' } = {}) {
                 accentRing[e.color],
               )}
             />
-            <article className="card p-4 md:p-6">
+            <article id={e.id} className="card scroll-mt-36 p-4 md:p-6">
               <div className="flex items-center gap-4">
                 <Image
                   src={e.logo}

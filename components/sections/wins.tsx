@@ -10,7 +10,7 @@ export function WinsSection() {
     <Section id="wins" eyebrow="Hackathons and" title="Wins" className="bg-bg-alt">
       <div className="grid gap-6 md:grid-cols-3">
         {wins.map((w, i) => (
-          <BrowserCard key={w.id} color={colors[i % colors.length]} url={`wins/${w.id}`}>
+          <BrowserCard key={w.id} id={w.id} color={colors[i % colors.length]} url={`wins/${w.id}`}>
             <div className="relative aspect-[4/3]">
               <Image src={w.image.src} alt={w.image.alt} fill sizes="(max-width: 768px) 100vw, 320px" className="object-cover" />
             </div>
