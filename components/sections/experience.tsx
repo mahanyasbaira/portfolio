@@ -1,25 +1,47 @@
-import { Section, StackLine } from '@/components/section';
+import Image from 'next/image';
+import { Pills, Section, accentRing } from '@/components/section';
 import { experiences } from '@/content/experience';
+import { cn } from '@/lib/utils';
 
 export function ExperienceSection() {
   return (
-    <Section id="experience" title="Experience">
-      <ol className="space-y-8">
+    <Section id="experience" eyebrow="Check out my" title="Experience">
+      <ol className="relative mx-auto max-w-3xl border-l-2 border-line pl-6 md:pl-10">
         {experiences.map((e) => (
-          <li key={e.id}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-semibold">{e.role}</h3>
-              <span className="tabular-nums text-muted">{e.dates}</span>
-            </div>
-            <p className="text-muted">
-              {e.org}, {e.location}
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-4 marker:text-muted">
-              {e.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            <StackLine items={e.stack} />
+          <li key={e.id} className="relative mb-8 last:mb-0">
+            <span
+              aria-hidden
+              className={cn(
+                'absolute -left-[35px] top-6 h-5 w-5 rounded-full border-[3px] bg-bg md:-left-[51px]',
+                accentRing[e.color],
+              )}
+            />
+            <article className="card p-4 md:p-6">
+              <div className="flex items-center gap-4">
+                <Image
+                  src={e.logo}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 shrink-0 rounded-lg border border-line object-contain"
+                />
+                <div>
+                  <h3 className="text-lg font-bold md:text-xl">{e.org}</h3>
+                  <p className="font-semibold text-muted">{e.role}</p>
+                </div>
+              </div>
+              <p className="mt-3 text-muted">
+                <span className="tabular-nums">{e.dates}</span> · {e.location}
+              </p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-green">
+                {e.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="mt-4">
+                <Pills items={e.stack} />
+              </div>
+            </article>
           </li>
         ))}
       </ol>

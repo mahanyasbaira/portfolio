@@ -1,35 +1,56 @@
 import Image from 'next/image';
 import { profile } from '@/content/profile';
+import { GitHubIcon, LinkedInIcon } from '@/components/icons/brand';
 
 export function HeroSection() {
   return (
-    <section className="pb-12 pt-32 md:pt-40">
-      <div className="container-page">
-        <div className="flex items-center gap-4">
-          <Image
-            src="/images/headshot.webp"
-            alt=""
-            width={64}
-            height={64}
-            priority
-            className="h-16 w-16 rounded-full border border-line object-cover object-top"
-          />
-          <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{profile.name}</h1>
-        </div>
-        <div className="mt-4 max-w-2xl space-y-2 text-lg text-muted">
-          <p className="text-fg">{profile.tagline}. {profile.education}</p>
-          <p>{profile.headline}</p>
-        </div>
-        <p className="mt-6 inline-block rounded border border-line bg-surface px-4 py-2 text-lg">
-          {profile.availability}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-4 text-lg">
-          <a href={profile.links.resume} className="btn btn-primary">
-            Resume (PDF)
-          </a>
-          <a href={profile.links.linkedin} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
+    <section className="pb-12 pt-28 md:pt-36">
+      <div className="container-page grid items-center gap-10 md:grid-cols-[300px_1fr] md:gap-16">
+        <Image
+          src="/images/headshot.webp"
+          alt="Mahanyas Baira"
+          width={300}
+          height={485}
+          priority
+          className="mx-auto h-auto w-44 rounded-[28px] object-cover md:w-[300px]"
+        />
+        <div className="text-center">
+          <p className="comment text-sm font-semibold">Hello, I&apos;m</p>
+          <h1 className="mt-1 text-4xl font-bold text-green md:text-5xl">{profile.name}</h1>
+          <p className="mt-2 text-lg font-semibold text-cyan md:text-xl">{profile.tagline}</p>
+          <p className="mx-auto mt-4 max-w-xl text-muted">{profile.education}</p>
+          <p className="mx-auto mt-2 max-w-xl text-muted">{profile.headline}</p>
+          <p className="mx-auto mt-6 max-w-xl rounded-xl border border-line bg-bg-alt px-4 py-3 font-semibold">
+            {profile.availability}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <a href={profile.links.resume} className="btn btn-primary">
+              Resume (PDF)
+            </a>
+            <a href="#contact" className="btn btn-secondary">
+              Contact Info
+            </a>
+          </div>
+          <div className="mt-6 flex justify-center gap-4">
+            <a
+              href={profile.links.linkedin}
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-11 w-11 items-center justify-center rounded-full transition-opacity duration-150 hover:opacity-70"
+            >
+              <LinkedInIcon className="h-7 w-7" />
+            </a>
+            <a
+              href={profile.links.github}
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-11 w-11 items-center justify-center rounded-full transition-opacity duration-150 hover:opacity-70"
+            >
+              <GitHubIcon className="h-7 w-7" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

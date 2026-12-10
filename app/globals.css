@@ -3,26 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  /* One accent (--accent): links and the primary button only. Everything else is neutral. */
+  /* Code editor palette: green is the accent, the other colors only mark timeline dots and card tops. */
   :root {
-    --bg: #f6f7f9;
-    --surface: #ffffff;
-    --fg: #111827;
-    --muted: #4b5563;
-    --border: #e2e5ea;
-    --accent: #1d6fb8;
-    --accent-fg: #ffffff;
-    --radius: 8px;
+    --bg: #ffffff;
+    --bg-alt: #f4f5f7;
+    --raised: #e9eaee;
+    --fg: #1a1a1a;
+    --muted: #5a6478;
+    --border: #dcdde1;
+    --green: #16a34a;
+    --green-strong: #15803d;
+    --cyan: #0e7490;
+    --purple: #7c3aed;
+    --amber: #d97706;
+    --pink: #db2777;
+    color-scheme: light;
   }
 
   .dark {
-    --bg: #0d1117;
-    --surface: #151b23;
-    --fg: #e6eaf0;
-    --muted: #a1abb9;
-    --border: #262e39;
-    --accent: #5ba8e8;
-    --accent-fg: #0d1117;
+    --bg: #0f1115;
+    --bg-alt: #171a21;
+    --raised: #232733;
+    --fg: #e6e7ea;
+    --muted: #9aa3b5;
+    --border: #2c313c;
+    --green: #22c55e;
+    --green-strong: #16a34a;
+    --cyan: #22d3ee;
+    --purple: #a78bfa;
+    --amber: #f59e0b;
+    --pink: #f472b6;
+    color-scheme: dark;
   }
 
   * {
@@ -37,7 +48,7 @@
     background-color: var(--bg);
     color: var(--fg);
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
@@ -54,18 +65,18 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--green);
     outline-offset: 2px;
-    border-radius: var(--radius);
+    border-radius: 6px;
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-fg);
+    background-color: var(--green);
+    color: #ffffff;
   }
 
   section[id] {
-    scroll-margin-top: 64px;
+    scroll-margin-top: 72px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -80,7 +91,7 @@
 
 @layer components {
   .container-page {
-    max-width: 60rem;
+    max-width: 64rem;
     margin-left: auto;
     margin-right: auto;
     padding-left: 16px;
@@ -95,11 +106,15 @@
   }
 
   .link {
-    color: var(--accent);
+    color: var(--green-strong);
     text-decoration-line: underline;
     text-decoration-color: transparent;
     text-underline-offset: 4px;
     transition: text-decoration-color 150ms ease-out;
+  }
+
+  .dark .link {
+    color: var(--green);
   }
 
   .link:hover {
@@ -109,12 +124,14 @@
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 20px;
-    border-radius: var(--radius);
+    padding: 0 24px;
+    border-radius: 8px;
     border: 1px solid var(--border);
-    font-weight: 500;
+    font-weight: 600;
+    font-size: 14px;
     transition:
       background-color 150ms ease-out,
       border-color 150ms ease-out,
@@ -126,33 +143,53 @@
   }
 
   .btn-primary {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-fg);
+    background-color: var(--green-strong);
+    border-color: var(--green-strong);
+    color: #ffffff;
   }
 
   .btn-primary:hover {
-    background-color: color-mix(in srgb, var(--accent) 88%, var(--fg));
+    background-color: #166534;
   }
 
   .btn-secondary {
-    background-color: var(--surface);
+    background-color: transparent;
     color: var(--fg);
+    border-color: #a3a3a3;
   }
 
   .btn-secondary:hover {
+    background-color: var(--fg);
     border-color: var(--fg);
+    color: var(--bg);
   }
 
   .card {
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background-color: var(--surface);
+    border-radius: 20px;
+    background-color: var(--bg);
   }
 
-  /* The only frosted element on the page. */
+  .pill {
+    display: inline-block;
+    border: 1px solid var(--border);
+    background-color: var(--bg-alt);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .comment {
+    color: var(--muted);
+  }
+
+  .comment::before {
+    content: '// ';
+  }
+
   .glass {
-    background-color: color-mix(in srgb, var(--bg) 80%, transparent);
+    background-color: color-mix(in srgb, var(--bg) 85%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }

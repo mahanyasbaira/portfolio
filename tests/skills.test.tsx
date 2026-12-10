@@ -11,10 +11,13 @@ describe('SkillsSection', () => {
     }
   });
 
-  it('renders every skill line', () => {
+  it('renders every skill as a pill', () => {
     render(<SkillsSection />);
+    const pills = screen.getAllByRole('listitem').map((li) => li.textContent);
     for (const group of skillGroups) {
-      expect(screen.getByText(group.items.join(', '))).toBeInTheDocument();
+      for (const item of group.items) {
+        expect(pills).toContain(item);
+      }
     }
   });
 });

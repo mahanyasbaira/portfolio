@@ -4,12 +4,9 @@ import { CurrentYear } from '@/components/current-year';
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="container-page flex flex-col gap-2 py-8 text-muted md:flex-row md:justify-between">
+      <div className="container-page py-8 text-center text-sm text-muted">
         <p>
-          {profile.name}, {profile.tagline}
-        </p>
-        <p>
-          &copy; <CurrentYear />
+          &copy; <CurrentYear /> {profile.name}. Built with Next.js.
         </p>
       </div>
     </footer>

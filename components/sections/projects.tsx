@@ -1,35 +1,48 @@
-import Image from 'next/image';
-import { Section, StackLine } from '@/components/section';
+import { BrowserCard } from '@/components/browser-card';
+import { Pills, Section } from '@/components/section';
 import { projects } from '@/content/projects';
+import { profile } from '@/content/profile';
+
+const colors = ['purple', 'green', 'amber', 'pink'] as const;
+const githubUser = profile.links.github.split('/').pop();
 
 export function ProjectsSection() {
   return (
-    <Section id="projects" title="Projects">
-      <div className="grid gap-4 sm:grid-cols-2">
-        {projects.map((p) => (
-          <article key={p.id} className="card flex flex-col p-4">
-            {p.image ? (
-              <div className="relative mb-4 aspect-video overflow-hidden rounded border border-line">
-                <Image src={p.image.src} alt={p.image.alt} fill sizes="(max-width: 640px) 100vw, 400px" className="object-cover" />
+    <Section id="projects" eyebrow="Browse my recent" title="Projects">
+      <div className="card mb-6 p-6">
+        <h3 className="mb-4 text-center text-xl font-bold">GitHub</h3>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`https://ghchart.rshah.org/16a34a/${githubUser}`}
+          alt="My GitHub contribution graph for the past year"
+          className="w-full dark:opacity-90"
+          loading="lazy"
+        />
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((p, i) => (
+          <BrowserCard key={p.id} color={colors[i % colors.length]} url={p.repo ? p.repo.replace('https://', '').replace(/\/[^/]+$/, `/${p.id}`) : `projects/${p.id}`}>
+            <div className="flex flex-1 flex-col p-4 md:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="text-lg font-bold">{p.name}</h3>
+                <span className="text-sm tabular-nums text-muted">{p.dates}</span>
               </div>
-            ) : null}
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-semibold">{p.name}</h3>
-              <span className="tabular-nums text-muted">{p.dates}</span>
+              <p className="mt-2 text-muted">{p.summary}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-green">
+                {p.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <div className="mt-4">
+                <Pills items={p.stack} />
+              </div>
+              {p.repo ? (
+                <a href={p.repo} className="btn btn-secondary mt-6 self-start" target="_blank" rel="noopener noreferrer">
+                  View Code
+                </a>
+              ) : null}
             </div>
-            <p className="mt-1">{p.summary}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-4 marker:text-muted">
-              {p.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-            <StackLine items={p.stack} />
-            {p.repo ? (
-              <a href={p.repo} className="link mt-2 self-start" target="_blank" rel="noopener noreferrer">
-                Code on GitHub
-              </a>
-            ) : null}
-          </article>
+          </BrowserCard>
         ))}
       </div>
     </Section>

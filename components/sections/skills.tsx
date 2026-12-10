@@ -1,17 +1,17 @@
-import { Section } from '@/components/section';
+import { Pills, Section } from '@/components/section';
 import { skillGroups } from '@/content/skills';
 
 export function SkillsSection() {
   return (
-    <Section id="skills" title="Skills">
-      <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-[144px_1fr]">
+    <Section id="skills" eyebrow="Tools I use" title="Skills">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((g) => (
-          <div key={g.id} className="contents">
-            <dt className="font-semibold">{g.label}</dt>
-            <dd className="mb-2 text-muted sm:mb-0">{g.items.join(', ')}</dd>
+          <div key={g.id} className="card p-5">
+            <h3 className="mb-3 font-bold text-cyan">{g.label}</h3>
+            <Pills items={g.items} />
           </div>
         ))}
-      </dl>
+      </div>
     </Section>
   );
 }

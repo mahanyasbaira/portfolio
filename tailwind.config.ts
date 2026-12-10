@@ -6,18 +6,20 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'Fira Code', 'monospace'],
       },
       colors: {
         bg: 'var(--bg)',
-        surface: 'var(--surface)',
+        'bg-alt': 'var(--bg-alt)',
+        raised: 'var(--raised)',
         fg: 'var(--fg)',
         muted: 'var(--muted)',
-        accent: 'var(--accent)',
         line: 'var(--border)',
-      },
-      borderRadius: {
-        DEFAULT: 'var(--radius)',
+        green: 'var(--green)',
+        cyan: 'var(--cyan)',
+        purple: 'var(--purple)',
+        amber: 'var(--amber)',
+        pink: 'var(--pink)',
       },
     },
   },

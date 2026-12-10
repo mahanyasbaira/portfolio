@@ -1,17 +1,54 @@
 import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
-// Label column on the left at md+, so headings do not cost a row of their own.
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+// Centered "// comment" eyebrow over a green title, like a code file header.
+export function Section({
+  id,
+  eyebrow,
+  title,
+  children,
+  className,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <section id={id} className="border-t border-line py-12">
-      <div className="container-page grid gap-4 md:grid-cols-[160px_1fr] md:gap-8">
-        <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-        <div>{children}</div>
+    <section id={id} className={cn('py-16', className)}>
+      <div className="container-page">
+        <p className="comment text-center text-sm font-semibold">{eyebrow}</p>
+        <h2 className="mb-10 text-center text-4xl font-bold text-green md:text-5xl">{title}</h2>
+        {children}
       </div>
     </section>
   );
 }
 
-export function StackLine({ items }: { items: readonly string[] }) {
-  return <p className="mt-2 text-muted">{items.join(', ')}</p>;
+export function Pills({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2" aria-label="Tech used">
+      {items.map((i) => (
+        <li key={i} className="pill">
+          {i}
+        </li>
+      ))}
+    </ul>
+  );
 }
+
+export const accentBorder = {
+  purple: 'border-t-purple',
+  green: 'border-t-green',
+  amber: 'border-t-amber',
+  pink: 'border-t-pink',
+  cyan: 'border-t-cyan',
+} as const;
+
+export const accentRing = {
+  purple: 'border-purple',
+  green: 'border-green',
+  amber: 'border-amber',
+  pink: 'border-pink',
+} as const;
