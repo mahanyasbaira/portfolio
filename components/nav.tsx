@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { CommandMenuButton } from '@/components/command-menu';
 import { cn } from '@/lib/utils';
 
 const pages = [
@@ -66,9 +67,11 @@ export function Nav() {
               <TagLabel label={p.label} />
             </Link>
           ))}
+          <CommandMenuButton />
           <ThemeToggle />
         </div>
         <div className="flex items-center gap-2 lg:hidden">
+          <CommandMenuButton />
           <ThemeToggle />
           <button
             type="button"
