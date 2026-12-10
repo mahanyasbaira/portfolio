@@ -1,4 +1,4 @@
-# mahanyas.vercel.app
+# mahanyas.dev
 
 Personal portfolio for Mahanyas Baira, Computer Science student at Colorado State University.
 

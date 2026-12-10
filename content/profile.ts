@@ -7,7 +7,7 @@ export const profile = {
   availability: 'Looking for a Summer 2027 software engineering internship.',
   location: 'Fort Collins, CO',
   email: 'mahanyasbaira16@gmail.com',
-  siteUrl: 'https://mahanyas.vercel.app',
+  siteUrl: 'https://mahanyas.dev',
   links: {
     linkedin: 'https://www.linkedin.com/in/mahanyasbaira/',
     github: 'https://github.com/mahanyasbaira',

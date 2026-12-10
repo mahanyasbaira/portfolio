@@ -24,7 +24,7 @@ export default function OgImage() {
         <div style={{ fontSize: 28, color: '#94a3b8' }}>{'// Hello, I am'}</div>
         <div style={{ fontSize: 88, fontWeight: 700, color: '#4ade80', marginTop: 12 }}>{profile.name}</div>
         <div style={{ fontSize: 36, color: '#22d3ee', marginTop: 16 }}>{profile.tagline}</div>
-        <div style={{ fontSize: 28, color: '#cbd5e1', marginTop: 40 }}>mahanyas.vercel.app</div>
+        <div style={{ fontSize: 28, color: '#cbd5e1', marginTop: 40 }}>mahanyas.dev</div>
       </div>
     ),
     size,
