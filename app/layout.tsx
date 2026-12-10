@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { Nav } from '@/components/nav';
@@ -7,7 +7,6 @@ import { Footer } from '@/components/footer';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { profile } from '@/content/profile';
 
-const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const title = `${profile.name} | Software Engineer and CS Student at Colorado State University`;
@@ -35,8 +34,7 @@ const personJsonLd = {
       sameAs: [
         profile.links.linkedin,
         profile.links.github,
-        'https://www.youtube.com/channel/UCc6sgdzd1ygVb5n0-KbrPhA',
-        'https://pennylane.ai/profile/Mahanyas',
+        profile.links.devpost,
       ],
       knowsAbout: ['Python', 'Java', 'TypeScript', 'Linux', 'AWS', 'Machine Learning', 'PyTorch', 'Next.js', 'Ansible', 'Cybersecurity'],
       award: ['1st place, Hack4Health 2026', '2nd place, CSU Spring 2026 Hackathon', '1st place, CSU VR Challenge 2025'],
@@ -75,7 +73,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sans.variable} ${mono.variable}`}>
+      <body className={`${mono.variable} font-mono`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <ThemeProvider>
           <SmoothScroll>

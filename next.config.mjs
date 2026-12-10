@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 
-// Only what the page actually loads: our own files, the GitHub chart image and the contact form endpoint.
+// Only what the page actually loads: our own files, the GitHub chart image, the contact form endpoint
+// and the privacy-enhanced YouTube player, which loads only after someone presses play.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -11,6 +12,7 @@ const csp = [
   "form-action 'self' https://formsubmit.co",
   "frame-ancestors 'none'",
   "base-uri 'self'",
+  "frame-src https://www.youtube-nocookie.com",
   "object-src 'none'",
   'upgrade-insecure-requests',
 ].join('; ');

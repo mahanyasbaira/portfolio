@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { profile } from '@/content/profile';
 import { cn } from '@/lib/utils';
 
 const pages = [
@@ -14,6 +13,17 @@ const pages = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
+
+// Links written as self-closing JSX tags: <Experience />
+function TagLabel({ label }: { label: string }) {
+  return (
+    <>
+      <span className="text-muted">&lt;</span>
+      {label}
+      <span className="text-muted"> /&gt;</span>
+    </>
+  );
+}
 
 export function Nav() {
   const pathname = usePathname();
@@ -39,39 +49,26 @@ export function Nav() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
-        <Link href="/" className="font-semibold tracking-tight">
-          {profile.name}
+        <Link href="/" className="font-bold text-green" aria-label="Home">
+          &lt;MB /&gt;
         </Link>
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           {pages.map((p) => (
             <Link
               key={p.href}
               href={p.href}
               aria-current={isActive(p.href) ? 'page' : undefined}
               className={cn(
-                'rounded-md px-3 py-2 text-sm transition-colors duration-150',
-                isActive(p.href) ? 'text-fg' : 'text-muted hover:text-fg',
+                'rounded px-1 text-lg transition-colors duration-150 hover:text-green',
+                isActive(p.href) && 'text-green',
               )}
             >
-              {p.label}
-              <span
-                aria-hidden
-                className={cn(
-                  'mx-auto mt-0.5 block h-px bg-green transition-transform duration-200 ease-out',
-                  isActive(p.href) ? 'scale-x-100' : 'scale-x-0',
-                )}
-              />
+              <TagLabel label={p.label} />
             </Link>
           ))}
-          <a
-            href={profile.links.resume}
-            className="ml-2 rounded-md px-3 py-2 text-sm text-muted transition-colors duration-150 hover:text-fg"
-          >
-            Resume
-          </a>
           <ThemeToggle />
         </div>
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -85,21 +82,18 @@ export function Nav() {
         </div>
       </nav>
       {open ? (
-        <div className="border-t border-line md:hidden">
+        <div className="border-t border-line lg:hidden">
           <div className="container-page flex flex-col py-2">
             {pages.map((p) => (
               <Link
                 key={p.href}
                 href={p.href}
                 aria-current={isActive(p.href) ? 'page' : undefined}
-                className={cn('py-3 text-lg', isActive(p.href) ? 'text-green' : 'text-fg')}
+                className={cn('py-3 text-lg transition-colors duration-150 hover:text-green', isActive(p.href) && 'text-green')}
               >
-                {p.label}
+                <TagLabel label={p.label} />
               </Link>
             ))}
-            <a href={profile.links.resume} className="py-3 text-lg">
-              Resume
-            </a>
           </div>
         </div>
       ) : null}

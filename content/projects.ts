@@ -11,9 +11,36 @@ export type Project = {
   // longer write-up for the project's own page
   details: string[];
   award?: string;
+  // hackathon the project was built for, when it didn't place (or results aren't out)
+  event?: string;
+  video?: { youtubeId: string; title: string; poster: string };
 };
 
 export const projects: Project[] = [
+  {
+    id: 'hindsight',
+    name: 'Hindsight (Kiroween 2026)',
+    dates: 'Nov 2026 - Dec 2026',
+    summary:
+      'A kit for practice drills where messages arrive late or never, with a replay of what you knew at each choice. Two apps run on it.',
+    bullets: [
+      "Night Desk: practise an RA's first duty night on your phone, then replay what had reached you when you made each choice.",
+      'Dead Air: two stations that can only talk through audio tones, so you learn to keep messages short and read them back.',
+      'Built with Kiro from six specs and five hooks. 1,277 tests pass, including fast-check property tests.',
+      'Works offline with no login. Runs are seeded, so a whole group can play the exact same night.',
+    ],
+    stack: ['TypeScript', 'React', 'Vite', 'Vitest', 'fast-check', 'Web Audio API', 'Kiro'],
+    repo: 'https://github.com/mahanyasbaira/Dead-Air',
+    link: { href: 'https://devpost.com/software/hindsight-g5a1pi', label: 'View on Devpost' },
+    event: 'Submitted to Kiroween 2026 on Devpost',
+    video: { youtubeId: 'IGCToO4u3VE', title: 'Hindsight demo for Kiroween 2026', poster: '/images/hindsight-replay.jpg' },
+    details: [
+      "New RAs get trained on policy, then do their first duty night alone and find out what they missed the next morning. I wanted something you could open the night before, play in ten minutes, and get wrong in private.",
+      'Night Desk is a duty night on your phone. Every action costs minutes, and while you are upstairs a text comes in that nobody reads. When the night ends, the replay opens on that minute and shows what had actually reached you at each choice. A property test plays the guided night 200 times with random seeds to make sure the missed text always happens.',
+      'Dead Air runs a different drill on the same kit. Two stations at an outdoor festival can only talk through sound, and if both send at once, both messages get garbled. It works solo or across two browser tabs.',
+      'The shared kit holds the event log, seeded randomness, a simulated clock, a lossy channel and the replay view. A boundary check fails the build if one app reaches into the other. I built it solo for the Kiroween 2026 hackathon, using Kiro specs, hooks and steering. You can try it at dead-air-src.vercel.app.',
+    ],
+  },
   {
     id: 'cs314',
     name: 'Trip Planner (CS 314 Team Project)',

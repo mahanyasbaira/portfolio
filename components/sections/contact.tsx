@@ -1,6 +1,7 @@
 import { FileText, Mail } from 'lucide-react';
+import { Section } from '@/components/section';
 import { profile } from '@/content/profile';
-import { GitHubIcon, LinkedInIcon } from '@/components/icons/brand';
+import { DevpostIcon, GitHubIcon, LinkedInIcon } from '@/components/icons/brand';
 import { ContactForm } from '@/components/contact-form';
 import { TerminalTyper, type TermLine } from '@/components/terminal-typer';
 
@@ -31,6 +32,11 @@ const lines: TermLine[] = [
           </a>
         </li>
         <li>
+          <a href={profile.links.devpost} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <DevpostIcon className="h-4 w-4" /> devpost
+          </a>
+        </li>
+        <li>
           <a href={profile.links.resume} className={linkClass}>
             <FileText className="h-4 w-4" aria-hidden /> resume.pdf
           </a>
@@ -40,9 +46,10 @@ const lines: TermLine[] = [
   },
 ];
 
-export function ContactPanel() {
+export function ContactSection({ as = 'h2' }: { as?: 'h1' | 'h2' } = {}) {
   return (
-    <div className="mt-10 max-w-4xl overflow-hidden rounded-2xl font-mono border border-[#1e293b] bg-[#0b1020] text-sm shadow-[0_24px_60px_-20px_rgba(22,163,74,0.35)] md:text-base">
+    <Section id="contact" eyebrow="Get in touch" title="Contact Me" as={as}>
+      <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#1e293b] bg-[#0b1020] text-sm shadow-[0_24px_60px_-20px_rgba(22,163,74,0.35)] md:text-base">
         <div className="flex items-center gap-2 border-b border-[#1e293b] bg-[#111827] px-4 py-3" aria-hidden>
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -58,6 +65,7 @@ export function ContactPanel() {
             <ContactForm />
           </div>
         </div>
-    </div>
+      </div>
+    </Section>
   );
 }

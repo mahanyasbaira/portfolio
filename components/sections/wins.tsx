@@ -1,31 +1,36 @@
 import Image from 'next/image';
+import { BrowserCard } from '@/components/browser-card';
+import { Section } from '@/components/section';
 import { wins } from '@/content/wins';
+
+const colors = ['green', 'cyan', 'purple'] as const;
 
 export function WinsSection() {
   return (
-    <section aria-labelledby="wins-heading">
-      <h2 id="wins-heading" className="text-2xl font-semibold">
-        Hackathons
-      </h2>
-      <ul className="mt-6 grid gap-8 md:grid-cols-3">
-        {wins.map((w) => (
-          <li key={w.id}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line">
-              <Image src={w.image.src} alt={w.image.alt} fill sizes="(max-width: 768px) 100vw, 360px" className="object-cover" />
+    <Section id="wins" eyebrow="Hackathons and" title="Wins" className="bg-bg-alt">
+      <div className="grid gap-6 md:grid-cols-3">
+        {wins.map((w, i) => (
+          <BrowserCard key={w.id} color={colors[i % colors.length]} url={`wins/${w.id}`}>
+            <div className="relative aspect-[4/3]">
+              <Image src={w.image.src} alt={w.image.alt} fill sizes="(max-width: 768px) 100vw, 320px" className="object-cover" />
             </div>
-            <p className="mt-4 font-semibold">
-              <span className="text-green">{w.place}</span>, {w.event}
-            </p>
-            <p className="label tabular-nums">{w.date}</p>
-            <p className="mt-2 text-muted">{w.description}</p>
-            {w.link ? (
-              <a href={w.link.href} className="link mt-2 inline-block text-sm" target="_blank" rel="noopener noreferrer">
-                {w.link.label}
-              </a>
-            ) : null}
-          </li>
+            <div className="flex flex-1 flex-col p-4 md:p-6">
+              <h3 className="text-lg font-bold">
+                <span className="text-green">{w.place}</span>, {w.event}
+              </h3>
+              <p className="text-sm tabular-nums text-muted">{w.date}</p>
+              <p className="mt-2">{w.description}</p>
+              {w.link ? (
+                <div className="mt-auto pt-4">
+                  <a href={w.link.href} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                    {w.link.label}
+                  </a>
+                </div>
+              ) : null}
+            </div>
+          </BrowserCard>
         ))}
-      </ul>
-    </section>
+      </div>
+    </Section>
   );
 }

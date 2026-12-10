@@ -1,23 +1,37 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-// Top of every inner page: a plain heading with one line of context.
-export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
+// Centered "// comment" eyebrow over a green title, like a code file header.
+export function Section({
+  id,
+  eyebrow,
+  title,
+  children,
+  className,
+  as: Heading = 'h2',
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+  className?: string;
+  // h1 when the section is the main content of its own page
+  as?: 'h1' | 'h2';
+}) {
   return (
-    <header className="max-w-2xl">
-      <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
-      {children ? <p className="mt-3 text-lg text-muted">{children}</p> : null}
-    </header>
+    <section id={id} className={cn('py-16', className)}>
+      <div className="container-page">
+        <p className="comment text-center text-sm font-semibold">{eyebrow}</p>
+        <Heading className="mb-10 text-center text-4xl font-bold text-green md:text-5xl">{title}</Heading>
+        {children}
+      </div>
+    </section>
   );
-}
-
-export function PageShell({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('container-page pb-20 pt-28 md:pt-32', className)}>{children}</div>;
 }
 
 export function Pills({ items }: { items: readonly string[] }) {
   return (
-    <ul className="flex flex-wrap gap-1.5" aria-label="Tech used">
+    <ul className="flex flex-wrap gap-2" aria-label="Tech used">
       {items.map((i) => (
         <li key={i} className="pill">
           {i}
@@ -26,3 +40,18 @@ export function Pills({ items }: { items: readonly string[] }) {
     </ul>
   );
 }
+
+export const accentBorder = {
+  purple: 'border-t-purple',
+  green: 'border-t-green',
+  amber: 'border-t-amber',
+  pink: 'border-t-pink',
+  cyan: 'border-t-cyan',
+} as const;
+
+export const accentRing = {
+  purple: 'border-purple',
+  green: 'border-green',
+  amber: 'border-amber',
+  pink: 'border-pink',
+} as const;

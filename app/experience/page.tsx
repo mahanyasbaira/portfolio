@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHeader, PageShell } from '@/components/section';
-import { ExperienceList } from '@/components/sections/experience';
+import { ExperienceSection } from '@/components/sections/experience';
 
 export const metadata: Metadata = {
   title: 'Experience',
@@ -11,9 +10,8 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <PageShell>
-      <PageHeader title="Experience">Three jobs at Colorado State University, newest first.</PageHeader>
-      <ExperienceList />
-    </PageShell>
+    <div className="pt-16">
+      <ExperienceSection as="h1" />
+    </div>
   );
 }

@@ -29,15 +29,14 @@ type Body = {
   th: number;
 };
 
-// Languages get the accent; every other group stays neutral so the pile reads as one set.
 const groupColors: Record<string, string> = {
   languages: 'var(--green)',
-  frameworks: 'var(--muted)',
-  ai: 'var(--muted)',
-  infra: 'var(--muted)',
-  data: 'var(--muted)',
-  practices: 'var(--muted)',
-  security: 'var(--muted)',
+  frameworks: 'var(--cyan)',
+  ai: 'var(--purple)',
+  infra: 'var(--amber)',
+  data: 'var(--pink)',
+  practices: 'var(--cyan)',
+  security: 'var(--green)',
 };
 
 const GRAVITY = 1800;
@@ -257,7 +256,7 @@ export function SkillsPlayground({ groups }: { groups: SkillGroup[] }) {
               key={g.id}
               className={cn('card p-5 transition-opacity duration-500', phase === 'done' || phase === 'grouping' ? 'opacity-100' : 'opacity-0')}
             >
-              <h3 className="mb-3 font-semibold">
+              <h3 className="mb-3 font-bold" style={{ color: groupColors[g.id] }}>
                 {g.label}
               </h3>
               <ul className="flex flex-wrap gap-2" aria-label={`${g.label} skills`}>

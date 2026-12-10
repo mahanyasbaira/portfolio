@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { PageHeader, PageShell } from '@/components/section';
-import { ContactPanel } from '@/components/sections/contact';
+import { ContactSection } from '@/components/sections/contact';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -10,9 +9,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <PageShell>
-      <PageHeader title="Contact">The form sends straight to my email. You can also find me on LinkedIn.</PageHeader>
-      <ContactPanel />
-    </PageShell>
+    <div className="pt-16">
+      <ContactSection as="h1" />
+    </div>
   );
 }

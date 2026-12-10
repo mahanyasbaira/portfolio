@@ -1,26 +1,27 @@
+import { Section } from '@/components/section';
 import { certifications } from '@/content/certifications';
 
 export function CertificationsSection() {
   return (
-    <section aria-labelledby="certs-heading">
-      <h2 id="certs-heading" className="text-2xl font-semibold">
-        Certifications
-      </h2>
-      <ul className="mt-4 divide-y divide-line border-y border-line">
+    <Section id="certifications" eyebrow="Verified" title="Certifications" className="bg-bg-alt">
+      <ul className="grid gap-6 md:grid-cols-2">
         {certifications.map((c) => (
-          <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-            <div>
-              <p className="font-medium">{c.name}</p>
-              <p className="label">
+          <li key={c.id}>
+            <a
+              href={c.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card block border-t-4 border-t-amber p-6 transition-colors duration-150 hover:border-fg"
+            >
+              <span className="block text-lg font-bold">{c.name}</span>
+              <span className="block text-muted">
                 {c.issuer}, {c.date}
-              </p>
-            </div>
-            <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">
-              Verify on Credly
+              </span>
+              <span className="link mt-3 inline-block font-semibold">Verify on Credly</span>
             </a>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }

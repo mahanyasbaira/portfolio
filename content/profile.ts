@@ -11,6 +11,7 @@ export const profile = {
   links: {
     linkedin: 'https://www.linkedin.com/in/mahanyasbaira/',
     github: 'https://github.com/mahanyasbaira',
+    devpost: 'https://devpost.com/mahanyasbaira',
     resume: '/Baira_Resume.pdf',
   },
 } as const;
