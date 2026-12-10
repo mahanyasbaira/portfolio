@@ -20,7 +20,7 @@ export function HeroSection() {
           <p className="mt-2 text-lg font-semibold text-cyan md:text-xl">{profile.tagline}</p>
           <p className="mx-auto mt-4 max-w-xl text-muted md:mx-0">{profile.education}</p>
           <p className="mx-auto mt-2 max-w-xl text-muted md:mx-0">{profile.headline}</p>
-          <p className="mx-auto mt-6 max-w-xl rounded-xl md:mx-0 border border-line bg-bg-alt px-4 py-3 font-semibold">
+          <p className="mx-auto mt-6 w-fit max-w-full rounded-xl md:mx-0 lg:whitespace-nowrap border border-line bg-bg-alt px-4 py-3 font-semibold">
             {profile.availability}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4 md:justify-start">
