@@ -23,6 +23,7 @@ uniform float u_time;
 uniform float u_alt;
 uniform float u_dark;
 uniform vec3 u_c[12];
+uniform float u_cell;
 
 vec3 stage(vec3 top, vec3 mid, vec3 bot, float y) {
   return y > 0.5 ? mix(mid, top, (y - 0.5) * 2.0) : mix(bot, mid, y * 2.0);
@@ -41,9 +42,31 @@ vec3 sky(float y) {
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= 0.5; }
+  return v;
+}
+
+// A slow, folded flow: the noise is pushed around by another noise so it drifts like ink in water.
+float flow(vec2 p, float t) {
+  vec2 w = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, -t * 0.8)));
+  return fbm(p + 1.6 * w + vec2(t * 0.3, 0.0));
+}
+
 float orb(vec2 uv, vec2 c, float r) {
   float d = length((uv - c) * vec2(u_res.x / u_res.y, 1.0));
   return exp(-d * d / (r * r));
+}
+
+vec2 transpose_rot(vec2 v, float a) {
+  return vec2(cos(a) * v.x - sin(a) * v.y, sin(a) * v.x + cos(a) * v.y);
 }
 
 void main() {
@@ -57,12 +80,26 @@ void main() {
   col += vec3(1.0) * orb(uv, vec2(0.2 + 0.08 * sin(t * 0.8), 0.7 + 0.05 * cos(t)), 0.35) * 0.16;
   col += vec3(0.85, 0.9, 1.0) * orb(uv, vec2(0.8 + 0.06 * cos(t * 0.6), 0.85), 0.3) * 0.12;
 
-  // Light mode is washed toward white so text stays readable. Dark mode is the same sky at night.
-  col = mix(col, vec3(1.0), 0.42 * (1.0 - u_dark));
-  vec3 night = mix(col * 0.22, vec3(0.03, 0.05, 0.12), 0.45);
-  col = mix(col, night, u_dark);
+  // Halftone screen at 30 degrees, like print. Each dot's size follows the flow at its cell center.
+  float ang = 0.5236;
+  mat2 rot = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
+  vec2 g = rot * gl_FragCoord.xy / u_cell;
+  vec2 id = floor(g) + 0.5;
+  vec2 center = (transpose_rot(id, ang) * u_cell) / u_res.y;
+  float n = smoothstep(0.25, 0.75, flow(center * 2.2, t * 2.0));
+  float r = mix(0.06, 0.48, n);
+  float edge = 1.2 / u_cell;
+  float dotMask = 1.0 - smoothstep(r - edge, r + edge, length(fract(g) - 0.5));
 
-  col += (hash(gl_FragCoord.xy + floor(u_time * 24.0)) - 0.5) * (0.05 + 0.02 * u_dark);
+  // Light mode: deeper-tinted ink dots on pale sky paper. Dark mode: the dots glow on a night sky.
+  vec3 paper = mix(col, vec3(1.0), 0.5);
+  vec3 ink = mix(col * 0.9, col, 0.4);
+  vec3 lightCol = mix(paper, ink, dotMask * 0.6);
+  vec3 night = mix(col * 0.18, vec3(0.03, 0.05, 0.12), 0.5);
+  vec3 darkCol = mix(night, col * 0.55 + 0.03, dotMask * 0.75);
+  col = mix(lightCol, darkCol, u_dark);
+
+  col += (hash(gl_FragCoord.xy + floor(u_time * 24.0)) - 0.5) * 0.035;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -112,6 +149,7 @@ export function Backdrop() {
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const uAlt = gl.getUniformLocation(prog, 'u_alt');
     const uDark = gl.getUniformLocation(prog, 'u_dark');
+    const uCell = gl.getUniformLocation(prog, 'u_cell');
 
     // Half resolution is plenty for soft gradients and keeps the GPU cost tiny.
     const resize = () => {
@@ -120,6 +158,7 @@ export function Backdrop() {
       canvas.height = Math.round(window.innerHeight * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uCell, 9 * scale); // dot pitch of 9 CSS pixels
     };
     resize();
 
